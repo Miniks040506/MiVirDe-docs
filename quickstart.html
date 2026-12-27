@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bắt Đầu Nhanh (5 phút) — Tài liệu MiVirDe</title>
+  <meta name="description" content="6 bước thực hành nhanh đầu tiên với MiVirDe: chạy daemon, doctor, scan, quarantine, két .mvdv và mở mvd-tui.">
+  <meta property="og:title" content="Bắt Đầu Nhanh (5 phút) — MiVirDe Docs">
+  <meta property="og:description" content="6 bước thực hành nhanh đầu tiên với MiVirDe: chạy daemon, doctor, scan, quarantine, két .mvdv và mở mvd-tui.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/hero-security-suite.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="menu-btn" data-menu-toggle type="button" aria-label="Mở menu">Menu</button>
+        <a class="brand" href="./">
+          <img src="assets/logo.svg" alt="MiVirDe logo">
+          <span>MiVirDe Docs</span>
+          <span class="brand-badge">v0.2.0-preview.1</span>
+        </a>
+      </div>
+      <div class="header-actions">
+        <button class="search-trigger" data-search-open type="button" aria-label="Tìm kiếm tài liệu">
+          <span class="search-text">Tìm lệnh, cờ, cấu hình...</span>
+          <span class="kbd-group"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+        </button>
+        <a class="icon-btn" href="https://github.com/Miniks040506/MiVirDe-docs/releases/tag/v0.2.0-preview.1" target="_blank" rel="noopener">Tải Release</a>
+        <a class="icon-btn" href="https://github.com/Miniks040506/MiVirDe-docs" target="_blank" rel="noopener">GitHub</a>
+        <button class="icon-btn" data-theme-toggle type="button">Sáng</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Điều hướng tài liệu">
+      <div class="nav-group"><div class="nav-group-title">Bắt đầu</div><ul class="nav-list"><li><a class="nav-link" href="index.html"><span>Cài Đặt MiVirDe</span><span class="nav-tag">Start</span></a></li><li><a class="nav-link" aria-current="page" href="quickstart.html"><span>Bắt Đầu Nhanh (5 phút)</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Bảo vệ & Diệt virus</div><ul class="nav-list"><li><a class="nav-link" href="antivirus.html"><span>Quét Mã Độc & Cách Ly</span></a></li><li><a class="nav-link" href="realtime-canary.html"><span>Thời Gian Thực & Canary</span><span class="nav-tag">Prev</span></a></li><li><a class="nav-link" href="tui-guide.html"><span>Giao Diện mvd-tui</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Tiện ích hệ thống</div><ul class="nav-list"><li><a class="nav-link" href="vault-shredder.html"><span>Két .mvdv & Hủy File</span></a></li><li><a class="nav-link" href="optimizer.html"><span>Tối Ưu Hệ Thống</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Tham chiếu & Kỹ thuật</div><ul class="nav-list"><li><a class="nav-link" href="cli-reference.html"><span>Tham Chiếu CLI (mvd)</span></a></li><li><a class="nav-link" href="architecture.html"><span>Kiến Trúc & Hiệu Năng</span></a></li><li><a class="nav-link" href="troubleshooting.html"><span>Cấu Hình & Sự Cố</span></a></li></ul></div>
+    </aside>
+
+    <main class="content">
+      <div class="eyebrow">Hướng dẫn nhập môn</div>
+      <h1>Bắt Đầu Nhanh (5 phút)</h1>
+      <p class="lead">Làm chủ luồng làm việc cơ bản của MiVirDe qua 6 bước thực hành ngắn gọn có thể sao chép chạy ngay.</p>
+
+      
+<p>Sau khi hoàn tất cài đặt <code>mvd</code>, <code>mvd-daemon</code> và <code>mvd-tui</code>, hướng dẫn 6 bước dưới đây giúp bạn làm quen với toàn bộ luồng vận hành thực tế chỉ trong 5 phút.</p>
+
+<ol class="steps">
+  <li class="step">
+    <h3>Khởi động micro-daemon nền</h3>
+    <p>Chạy <code>mvd-daemon</code> với tệp cấu hình <code>config.toml</code> (dùng <code>--foreground</code> nếu muốn xem trực tiếp log <code>tracing</code> trên terminal):</p>
+    <div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>mvd daemon start --config C:\Tools\MiVirDe\config.toml
+# Hoặc xem log trực tiếp ở cửa sổ riêng:
+# mvd daemon start --config C:\Tools\MiVirDe\config.toml --foreground</code></pre></div>
+  </li>
+  <li class="step">
+    <h3>Xác nhận trạng thái bằng <code>status</code> &amp; <code>doctor</code></h3>
+    <p>Kiểm tra daemon đang nghe đúng Named Pipe / UDS, mức RAM hiện tại và các module đã bật:</p>
+    <div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>mvd status
+mvd status --json
+mvd doctor</code></pre></div>
+    <p>Nếu thoát mã <code>4</code> (<code>DaemonUnreachable</code>), xem lại <a href="troubleshooting.html#xu-ly-loi">Xử lý sự cố</a>.</p>
+  </li>
+  <li class="step">
+    <h3>Chạy lượt quét an toàn đầu tiên</h3>
+    <p>Dùng <code>--quick</code> hoặc <code>--incremental</code> trên một thư mục tải về của bạn (MiVirDe không bao giờ sửa đổi tệp khi chỉ quét):</p>
+    <div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>mvd scan C:\Users\$env:USERNAME\Downloads --quick
+# Xuất JSON chuẩn phục vụ script / CI:
+mvd scan C:\Users\$env:USERNAME\Downloads --incremental --json</code></pre></div>
+    <p>Mã thoát <code>0</code> nghĩa là sạch; mã <code>3</code> nghĩa là có ít nhất một mục <em>Suspicious / Threat / Malware</em>. Xem bảng chấm điểm tại <a href="antivirus.html">Quét Mã Độc &amp; Cách Ly</a>.</p>
+  </li>
+  <li class="step">
+    <h3>Xem kho cách ly &amp; danh sách ngoại lệ (Allowlist)</h3>
+    <p>Kiểm tra các tệp đã bị cách ly (đóng gói AEAD <code>.mvdq</code>) và các tệp được ghim băm <code>BLAKE3</code>:</p>
+    <div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>mvd quarantine list
+mvd allowlist list
+mvd feeds status</code></pre></div>
+  </li>
+  <li class="step">
+    <h3>Tạo két mã hóa cá nhân <code>.mvdv</code> (chạy phía client)</h3>
+    <p>Lệnh <code>vault</code> chạy hoàn toàn trên máy khách, không gửi mật khẩu sang daemon hay lưu vào lịch sử shell (nhập ẩn hoặc qua <code>--password-stdin</code>):</p>
+    <div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>mvd vault create .\bi_mat.mvdv --cipher xchacha20 --kdf interactive
+mvd vault add .\bi_mat.mvdv .\tai_lieu_quan_trong.txt
+mvd vault list .\bi_mat.mvdv
+mvd vault verify .\bi_mat.mvdv</code></pre></div>
+  </li>
+  <li class="step">
+    <h3>Mở bảng điều khiển trực quan <code>mvd-tui</code></h3>
+    <p>Kết nối thời gian thực tới daemon với chỉ ~<code>6.57 MiB</code> RAM:</p>
+    <div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>mvd tui
+# Hoặc chế độ không màu ANSI cho terminal tối giản:
+mvd --no-color tui</code></pre></div>
+    <p>Nhấn <kbd>?</kbd> để mở bảng phím tắt, <kbd>1</kbd>–<kbd>6</kbd> chuyển tab, <kbd>Q</kbd> để thoát (daemon vẫn tiếp tục bảo vệ ngầm).</p>
+  </li>
+</ol>
+
+<div class="callout tip"><div class="callout-title">Mẹo dùng trong script tự động</div><p>Mọi lệnh <code>mvd</code> đều hỗ trợ cờ toàn cục <code>--json</code> (đưa JSON sạch ra <code>stdout</code>, log lỗi ra <code>stderr</code>) và bảng mã thoát cố định <code>0..=7</code>. Chi tiết tại <a href='cli-reference.html'>Tham chiếu CLI</a>.</p></div>
+
+
+      <nav class="page-nav" aria-label="Chuyển trang">
+        <a class="prev" href="index.html"><span class="dir">&larr; Trang trước</span><span class="lbl">Cài Đặt MiVirDe</span></a>
+        <a class="next" href="antivirus.html"><span class="dir">Trang tiếp &rarr;</span><span class="lbl">Quét Mã Độc & Cách Ly</span></a>
+      </nav>
+
+      <footer class="site-footer">
+        <span>MiVirDe — GPL-3.0-or-later (<code>mvd-ipc</code>: MIT OR Apache-2.0) • Zero telemetry</span>
+        <span>Bản xem trước <code>v0.2.0-preview.1</code> • <a href="https://github.com/Miniks040506/MiVirDe-docs/releases/tag/v0.2.0-preview.1" target="_blank" rel="noopener">GitHub Releases</a></span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="Mục lục trang">
+      <div class="toc-title">Trên trang này</div>
+      <ul class="toc-list"></ul>
+    </aside>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

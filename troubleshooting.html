@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cấu Hình &amp; Xử Lý Sự Cố — Tài liệu MiVirDe</title>
+  <meta name="description" content="Tham chiếu đầy đủ config.toml kèm giới hạn kiểm tra, bảng chẩn đoán lỗi thường gặp và câu hỏi thường gặp.">
+  <meta property="og:title" content="Cấu Hình &amp; Xử Lý Sự Cố — MiVirDe Docs">
+  <meta property="og:description" content="Tham chiếu đầy đủ config.toml kèm giới hạn kiểm tra, bảng chẩn đoán lỗi thường gặp và câu hỏi thường gặp.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/hero-security-suite.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="menu-btn" data-menu-toggle type="button" aria-label="Mở menu">Menu</button>
+        <a class="brand" href="./">
+          <img src="assets/logo.svg" alt="MiVirDe logo">
+          <span>MiVirDe Docs</span>
+          <span class="brand-badge">v0.2.0-preview.1</span>
+        </a>
+      </div>
+      <div class="header-actions">
+        <button class="search-trigger" data-search-open type="button" aria-label="Tìm kiếm tài liệu">
+          <span class="search-text">Tìm lệnh, cờ, cấu hình...</span>
+          <span class="kbd-group"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+        </button>
+        <a class="icon-btn" href="https://github.com/Miniks040506/MiVirDe-docs/releases/tag/v0.2.0-preview.1" target="_blank" rel="noopener">Tải Release</a>
+        <a class="icon-btn" href="https://github.com/Miniks040506/MiVirDe-docs" target="_blank" rel="noopener">GitHub</a>
+        <button class="icon-btn" data-theme-toggle type="button">Sáng</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Điều hướng tài liệu">
+      <div class="nav-group"><div class="nav-group-title">Bắt đầu</div><ul class="nav-list"><li><a class="nav-link" href="index.html"><span>Cài Đặt MiVirDe</span><span class="nav-tag">Start</span></a></li><li><a class="nav-link" href="quickstart.html"><span>Bắt Đầu Nhanh (5 phút)</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Bảo vệ & Diệt virus</div><ul class="nav-list"><li><a class="nav-link" href="antivirus.html"><span>Quét Mã Độc & Cách Ly</span></a></li><li><a class="nav-link" href="realtime-canary.html"><span>Thời Gian Thực & Canary</span><span class="nav-tag">Prev</span></a></li><li><a class="nav-link" href="tui-guide.html"><span>Giao Diện mvd-tui</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Tiện ích hệ thống</div><ul class="nav-list"><li><a class="nav-link" href="vault-shredder.html"><span>Két .mvdv & Hủy File</span></a></li><li><a class="nav-link" href="optimizer.html"><span>Tối Ưu Hệ Thống</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Tham chiếu & Kỹ thuật</div><ul class="nav-list"><li><a class="nav-link" href="cli-reference.html"><span>Tham Chiếu CLI (mvd)</span></a></li><li><a class="nav-link" href="architecture.html"><span>Kiến Trúc & Hiệu Năng</span></a></li><li><a class="nav-link" aria-current="page" href="troubleshooting.html"><span>Cấu Hình & Sự Cố</span></a></li></ul></div>
+    </aside>
+
+    <main class="content">
+      <div class="eyebrow">Hỗ trợ &amp; Vận hành</div>
+      <h1>Cấu Hình & Xử Lý Sự Cố</h1>
+      <p class="lead">Tra cứu từng tham số cấu hình nghiêm ngặt và khắc phục nhanh các tình huống thường gặp khi sử dụng.</p>
+
+      
+<p>Tài liệu tham chiếu đầy đủ cho <code>config.toml</code> (đối chiếu trực tiếp <code>crates/mvd-core/src/config.rs</code>) kèm bảng chẩn đoán nhanh lỗi thường gặp và câu hỏi thường gặp.</p>
+
+<h2 id="config-toml">Tham chiếu đầy đủ <code>config.toml</code></h2>
+<p>Bộ đọc sử dụng <code>#[serde(default, deny_unknown_fields)]</code> và giới hạn kích thước tệp tối đa <code>1 MiB</code>. Mọi tên khóa gõ sai sẽ bị từ chối ngay khi khởi động với mã thoát <code>2</code>.</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Khóa cấu hình</th><th>Mặc định</th><th>Giới hạn hợp lệ</th><th>Ý nghĩa</th></tr></thead>
+    <tbody>
+      <tr><td><code>daemon.worker_threads</code></td><td><code>2</code></td><td><code>1..=16</code></td><td>Số luồng Tokio của <code>mvd-daemon</code>.</td></tr>
+      <tr><td><code>daemon.log_level</code></td><td><code>"info"</code></td><td><code>error|warn|info|debug|trace</code></td><td>Mức chi tiết log <code>tracing</code>.</td></tr>
+      <tr><td><code>daemon.shutdown_timeout_ms</code></td><td><code>5000</code></td><td><code>100..=60000</code></td><td>Thời gian chờ tắt sạch module.</td></tr>
+      <tr><td><code>daemon.event_bus_capacity</code></td><td><code>1024</code></td><td><code>64..=16384</code></td><td>Số sự kiện tối đa giữ trong RAM (chặn tràn bộ nhớ).</td></tr>
+      <tr><td><code>ipc.socket_path</code></td><td><em>auto</em></td><td>chuỗi đường dẫn</td><td>Ghi đè Named Pipe / UDS mặc định.</td></tr>
+      <tr><td><code>ipc.max_clients</code></td><td><code>32</code></td><td><code>1..=256</code></td><td>Số client kết nối đồng thời tối đa.</td></tr>
+      <tr><td><code>ipc.max_inflight_per_client</code></td><td><code>128</code></td><td><code>1..=1024</code></td><td>Số yêu cầu chưa trả về trên mỗi client.</td></tr>
+      <tr><td><code>ipc.frame_read_timeout_ms</code></td><td><code>5000</code></td><td><code>100..=60000</code></td><td>Timeout đọc một khung <code>MVD1</code>.</td></tr>
+      <tr><td><code>ipc.idle_timeout_secs</code></td><td><code>60</code></td><td><code>5..=3600</code></td><td>Ngắt kết nối client rảnh.</td></tr>
+      <tr><td><code>modules.av</code> / <code>sys_utils</code></td><td><code>false</code></td><td>bool</td><td>Mặc định trong code là <code>false</code> (<code>config.example.toml</code> đặt <code>true</code>).</td></tr>
+      <tr><td><code>modules.net_guard</code> / <code>privacy</code></td><td><code>false</code></td><td>bool</td><td>Dành cho GĐ 5 / GĐ 6.</td></tr>
+      <tr><td><code>av.scan_threads</code></td><td><code>min(cpu, 8)</code></td><td><code>1..=32</code></td><td>Số luồng quét song song <code>rayon</code>.</td></tr>
+      <tr><td><code>av.max_file_size_bytes</code></td><td><code>536870912</code></td><td><code>1 MiB..=4 GiB</code></td><td>Trần quét sâu (512 MiB).</td></tr>
+      <tr><td><code>av.max_hash_only_size_bytes</code></td><td><code>2147483648</code></td><td><code>&ge; max_file_size_bytes</code></td><td>Trần chỉ băm IOC (2 GiB).</td></tr>
+      <tr><td><code>av.yara_timeout_secs</code></td><td><code>5</code></td><td><code>1..=60</code></td><td>Timeout mỗi tệp của <code>yara-x</code>.</td></tr>
+      <tr><td><code>av.redb_cache_bytes</code></td><td><code>4194304</code></td><td><code>256 KiB..=64 MiB</code></td><td>Bộ đệm <code>state.redb</code> (4 MiB).</td></tr>
+      <tr><td><code>av.watch_debounce_ms</code></td><td><code>250</code></td><td><code>25..=10000</code></td><td>Khoảng gom sự kiện watcher.</td></tr>
+      <tr><td><code>av.ml_idle_unload_secs</code></td><td><code>60</code></td><td><code>1..=3600</code></td><td>Tự xả RAM mô hình ONNX sau khi rảnh.</td></tr>
+      <tr><td><code>av.watch_roots</code> / <code>canary_roots</code></td><td><code>[]</code></td><td>đường dẫn tuyệt đối</td><td>Danh sách thư mục giám sát / rải mồi.</td></tr>
+      <tr><td><code>sys_utils.redb_cache_bytes</code></td><td><code>524288</code></td><td><code>64 KiB..=8 MiB</code></td><td>Bộ đệm <code>sys_utils.redb</code> (512 KiB).</td></tr>
+      <tr><td><code>sys_utils.cleaner_default_older_than_days</code></td><td><code>14</code></td><td><code>1..=3650</code></td><td>Ngưỡng tuổi mặc định cho bộ dọn cache.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="xu-ly-loi">Bảng xử lý lỗi thường gặp</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Triệu chứng / Mã lỗi</th><th>Nguyên nhân</th><th>Cách khắc phục</th></tr></thead>
+    <tbody>
+      <tr><td><code>DaemonUnreachable</code> (Exit 4)</td><td><code>mvd-daemon</code> chưa khởi động hoặc sai <code>--socket</code>.</td><td>Chạy <code>mvd daemon start --config C:\Tools\MiVirDe\config.toml</code> rồi thử lại <code>mvd status</code>.</td></tr>
+      <tr><td><code>os error 1314</code> khi mở daemon trong sandbox</td><td>Windows AppContainer thiếu đặc quyền <code>SeSecurityPrivilege</code> để gắn SACL trên Named Pipe.</td><td>Chạy trên terminal Medium-IL/host bình thường thay vì môi trường sandbox hạn chế.</td></tr>
+      <tr><td>Windows SmartScreen cảnh báo</td><td>Bản preview chưa ký số Authenticode.</td><td>Kiểm tra đúng SHA-256 ở <a href="index.html#xac-minh-sha256">trang Cài đặt</a> trước khi chọn <em>Run anyway</em>.</td></tr>
+      <tr><td><code>UnsafeOperation</code> (Exit 7) khi chạy <code>shred</code></td><td>Đường dẫn là symlink/junction, tệp hệ thống, hoặc truyền <code>--passes &gt; 1</code> trên SSD.</td><td>Kiểm tra lại bằng <code>--dry-run</code>; trên SSD dùng mặc định không cần <code>--passes</code>.</td></tr>
+      <tr><td><code>UsageError</code> (Exit 2) khi load <code>config.toml</code></td><td>Sai tên khóa (<code>deny_unknown_fields</code>) hoặc đường dẫn không tuyệt đối.</td><td>Đối chiếu bảng tham số phía trên và dùng đường dẫn tuyệt đối (nhớ escape <code>\\</code> trên Windows).</td></tr>
+      <tr><td><code>mvd doctor</code> luôn báo <code>ml_onnx_compiled: false</code></td><td>Lỗi gán cứng đã biết (<strong>P2-18</strong>).</td><td>Sẽ được nối trực tiếp từ feature biên dịch daemon ở bản vá tiếp theo.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="faq">Câu hỏi thường gặp (FAQ)</h2>
+<h3>MiVirDe có thu thập hay gửi dữ liệu người dùng về máy chủ không?</h3>
+<p><strong>Không.</strong> Không có mã telemetry, không yêu cầu tài khoản trả phí, không gọi mạng ngầm. Rà soát tĩnh toàn bộ mã nguồn ghi nhận 0 lời gọi <code>reqwest</code>/<code>TcpStream</code>/<code>UdpSocket</code> ra ngoài.</p>
+
+<h3>Tôi có cần gỡ Windows Defender khi cài MiVirDe không?</h3>
+<p><strong>Không!</strong> Đặc biệt ở giai đoạn preview, hãy luôn giữ Windows Defender hoạt động song song. MiVirDe được thiết kế chung sống thụ động mà không can thiệp dịch vụ Defender.</p>
+
+<h3>Tại sao bản phát hành này ghi nhãn <code>pre-release</code>?</h3>
+<p>Để minh bạch tuyệt đối với người dùng: báo cáo kiểm toán GĐ 4 còn lỗi P0/P1 mở (nổi bật là độ trễ khởi động <code>435.98 ms</code> và bài test <code>canary_sim</code>). Khi vá xong và vượt qua vòng Re-Review, dự án mới gắn nhãn chính thức <code>v0.2.0</code>.</p>
+
+<h3>Báo lỗi hoặc góp ý ở đâu?</h3>
+<p>Mở Issue trực tiếp trên <a href="https://github.com/Miniks040506/MiVirDe-docs/issues" target="_blank" rel="noopener">GitHub Issues</a> kèm đầu ra <code>mvd doctor --json</code> và phiên bản HĐH (hãy xóa tên người dùng hoặc đường dẫn riêng tư trước khi dán).</p>
+
+
+      <nav class="page-nav" aria-label="Chuyển trang">
+        <a class="prev" href="architecture.html"><span class="dir">&larr; Trang trước</span><span class="lbl">Kiến Trúc & Hiệu Năng</span></a>
+        
+      </nav>
+
+      <footer class="site-footer">
+        <span>MiVirDe — GPL-3.0-or-later (<code>mvd-ipc</code>: MIT OR Apache-2.0) • Zero telemetry</span>
+        <span>Bản xem trước <code>v0.2.0-preview.1</code> • <a href="https://github.com/Miniks040506/MiVirDe-docs/releases/tag/v0.2.0-preview.1" target="_blank" rel="noopener">GitHub Releases</a></span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="Mục lục trang">
+      <div class="toc-title">Trên trang này</div>
+      <ul class="toc-list"></ul>
+    </aside>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Két Mã Hóa .mvdv &amp; Hủy File — Tài liệu MiVirDe</title>
+  <meta name="description" content="Két tệp mã hóa phong bì Argon2id + XChaCha20-Poly1305/AES-256-GCM chạy phía client và máy hủy tệp nhận diện HDD vs SSD/NVMe.">
+  <meta property="og:title" content="Két Mã Hóa .mvdv &amp; Hủy File — MiVirDe Docs">
+  <meta property="og:description" content="Két tệp mã hóa phong bì Argon2id + XChaCha20-Poly1305/AES-256-GCM chạy phía client và máy hủy tệp nhận diện HDD vs SSD/NVMe.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/hero-security-suite.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="menu-btn" data-menu-toggle type="button" aria-label="Mở menu">Menu</button>
+        <a class="brand" href="./">
+          <img src="assets/logo.svg" alt="MiVirDe logo">
+          <span>MiVirDe Docs</span>
+          <span class="brand-badge">v0.2.0-preview.1</span>
+        </a>
+      </div>
+      <div class="header-actions">
+        <button class="search-trigger" data-search-open type="button" aria-label="Tìm kiếm tài liệu">
+          <span class="search-text">Tìm lệnh, cờ, cấu hình...</span>
+          <span class="kbd-group"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+        </button>
+        <a class="icon-btn" href="https://github.com/Miniks040506/MiVirDe-docs/releases/tag/v0.2.0-preview.1" target="_blank" rel="noopener">Tải Release</a>
+        <a class="icon-btn" href="https://github.com/Miniks040506/MiVirDe-docs" target="_blank" rel="noopener">GitHub</a>
+        <button class="icon-btn" data-theme-toggle type="button">Sáng</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Điều hướng tài liệu">
+      <div class="nav-group"><div class="nav-group-title">Bắt đầu</div><ul class="nav-list"><li><a class="nav-link" href="index.html"><span>Cài Đặt MiVirDe</span><span class="nav-tag">Start</span></a></li><li><a class="nav-link" href="quickstart.html"><span>Bắt Đầu Nhanh (5 phút)</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Bảo vệ & Diệt virus</div><ul class="nav-list"><li><a class="nav-link" href="antivirus.html"><span>Quét Mã Độc & Cách Ly</span></a></li><li><a class="nav-link" href="realtime-canary.html"><span>Thời Gian Thực & Canary</span><span class="nav-tag">Prev</span></a></li><li><a class="nav-link" href="tui-guide.html"><span>Giao Diện mvd-tui</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Tiện ích hệ thống</div><ul class="nav-list"><li><a class="nav-link" aria-current="page" href="vault-shredder.html"><span>Két .mvdv & Hủy File</span></a></li><li><a class="nav-link" href="optimizer.html"><span>Tối Ưu Hệ Thống</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Tham chiếu & Kỹ thuật</div><ul class="nav-list"><li><a class="nav-link" href="cli-reference.html"><span>Tham Chiếu CLI (mvd)</span></a></li><li><a class="nav-link" href="architecture.html"><span>Kiến Trúc & Hiệu Năng</span></a></li><li><a class="nav-link" href="troubleshooting.html"><span>Cấu Hình & Sự Cố</span></a></li></ul></div>
+    </aside>
+
+    <main class="content">
+      <div class="eyebrow">Tiện ích mật mã</div>
+      <h1>Két Mã Hóa .mvdv & Hủy File</h1>
+      <p class="lead">Bảo vệ tài liệu nhạy cảm bằng mật mã chuẩn quốc tế và xóa dữ liệu thông minh không làm hỏng ổ SSD.</p>
+
+      
+<p>Cả két mã hóa <code>.mvdv</code> và máy hủy tệp nhận diện SSD/NVMe được thiết kế theo triết lý bảo mật thật, không dựa vào khẩu hiệu marketing hay phá hủy tuổi thọ ổ đĩa.</p>
+
+<figure class="doc-figure"><img src="assets/img/vault-crypto-visual.jpg" alt="Minh họa két mã hóa .mvdv và xóa sạch an toàn" loading="lazy"><figcaption>Kiến trúc mã hóa phong bì hai lớp của két .mvdv và chiến lược hủy dữ liệu phù hợp với đặc tính vật lý SSD/NVMe.</figcaption></figure>
+
+<h2 id="thiet-ke-vault">Thiết kế mật mã két <code>.mvdv</code> (chạy 100% phía client)</h2>
+<ul>
+  <li><strong>Argon2id (RFC 9106):</strong> 3 hồ sơ bộ nhớ: <code>interactive</code> (64 MiB, mặc định), <code>moderate</code> (128 MiB), <code>paranoid</code> (256 MiB).</li>
+  <li><strong>Mã hóa phong bì 2 lớp:</strong> Mật khẩu tạo <code>KEK</code> chỉ để bọc khóa chủ <code>VMK</code> 256-bit -> lệnh <code>passwd</code> đổi mật khẩu rất nhanh mà không phải mã hóa lại hàng GB dữ liệu.</li>
+  <li><strong>AEAD từng khối <code>64 KiB</code>:</strong> Mặc định <code>XChaCha20-Poly1305</code> (nonce 192-bit) hoặc tùy chọn <code>AES-256-GCM</code> (cho CPU có tăng tốc AES-NI/ARMv8).</li>
+  <li><strong>Ràng buộc AAD:</strong> Chống tráo thứ tự khối, ghép chéo giữa hai tệp và cắt cụt tệp (truncation); chống path traversal <code>../</code> khi giải nén.</li>
+  <li><strong>Không có cờ <code>--password</code>:</strong> Cố ý loại bỏ để mật khẩu không lọt vào lịch sử shell hoặc danh sách tiến trình (<code>ps</code>/Task Manager). Dùng nhập ẩn tương tác hoặc <code>--password-stdin</code>.</li>
+</ul>
+
+<h2 id="lenh-vault">Các lệnh quản lý két (<code>mvd vault</code>)</h2>
+<div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code># 1. Tạo két mới (chọn xchacha20 hoặc aes256gcm)
+mvd vault create D:\Vaults\ca_nhan.mvdv --cipher xchacha20 --kdf moderate
+
+# 2. Thêm tệp / thư mục vào két
+mvd vault add D:\Vaults\ca_nhan.mvdv .\ho_so.pdf .\anh_mat.png
+
+# 3. Liệt kê &amp; kiểm tra toàn vẹn toàn bộ khối AEAD
+mvd vault list D:\Vaults\ca_nhan.mvdv
+mvd vault verify D:\Vaults\ca_nhan.mvdv
+
+# 4. Giải nén (tùy chọn --overwrite để ghi đè có chủ đích)
+mvd vault extract D:\Vaults\ca_nhan.mvdv --to D:\Restored
+
+# 5. Đổi mật khẩu (hỗ trợ nâng cấp hồ sơ KDF)
+mvd vault passwd D:\Vaults\ca_nhan.mvdv --kdf paranoid
+
+# 6. Tự động hóa không lưu mật khẩu vào history (ví dụ piped stdin)
+Get-Content .\pass.tmp | mvd vault list D:\Vaults\ca_nhan.mvdv --password-stdin</code></pre></div>
+
+<h2 id="shredder-ssd">Máy hủy file nhận diện phần cứng (HDD vs SSD/NVMe)</h2>
+<p>Ghi đè 35 lượt Gutmann trên SSD/NVMe <strong>không những vô hiệu</strong> (do cơ chế wear-leveling của FTL) mà còn làm hao mòn chip nhớ flash. MiVirDe kiểm tra ổ vật lý trước khi thực hiện:</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Loại ổ / Tình huống</th><th>Hành vi mặc định</th><th>Lý do kỹ thuật</th></tr></thead>
+    <tbody>
+      <tr><td><strong>HDD (quay cơ)</strong></td><td>1 lượt CSPRNG + <code>fsync</code> + 1 lượt Zero + <code>fsync</code> + truncate + đổi tên ngẫu nhiên + unlink</td><td>Hỗ trợ <code>--passes 3</code> cho tiêu chuẩn DoD 3-pass. Lưu ý tệp NTFS nhỏ <code>&lt; 700 B</code> có thể nằm trực tiếp trong MFT.</td></tr>
+      <tr><td><strong>SSD / NVMe</strong></td><td><strong>Chặn ghi đè nhiều lượt mặc định</strong>; zero logic + unlink + TRIM hint + cảnh báo FDE</td><td>Nếu ép <code>--passes &gt; 1</code> mà không có <code>--force-overwrite</code>, lệnh dừng an toàn với mã thoát <code>7</code>.</td></tr>
+      <tr><td><strong>Symlink / Junction / Đường dẫn OS</strong></td><td><strong>Hủy ngay lập tức (Exit 7)</strong></td><td>Không bao giờ theo symlink hoặc chạm <code>System32</code>, <code>/etc</code>, <code>/System</code> (không thể ghi đè cờ).</td></tr>
+      <tr><td><strong>Cloud / CoW Snapshot</strong></td><td>Xuất cảnh báo rõ ràng (OneDrive/iCloud/Dropbox, APFS/Btrfs/ZFS/VSS)</td><td>Ghi đè có thể giữ bản cũ trong lịch sử phiên bản hoặc snapshot.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="lenh-shred">Các lệnh hủy file (<code>mvd shred</code>)</h2>
+<div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code># Luôn kiểm tra trước bằng --dry-run (khuyên dùng)
+mvd shred .\nhay_cam.pdf --dry-run
+
+# Hủy xác nhận không hỏi lại (--yes)
+mvd shred .\nhay_cam.pdf --yes
+
+# Ép ghi đè 3 lượt trên SSD (chỉ khi hiểu rõ rủi ro hao mòn FTL)
+mvd shred .\nhay_cam.pdf --passes 3 --force-overwrite --yes</code></pre></div>
+
+
+      <nav class="page-nav" aria-label="Chuyển trang">
+        <a class="prev" href="tui-guide.html"><span class="dir">&larr; Trang trước</span><span class="lbl">Giao Diện mvd-tui</span></a>
+        <a class="next" href="optimizer.html"><span class="dir">Trang tiếp &rarr;</span><span class="lbl">Tối Ưu Hệ Thống</span></a>
+      </nav>
+
+      <footer class="site-footer">
+        <span>MiVirDe — GPL-3.0-or-later (<code>mvd-ipc</code>: MIT OR Apache-2.0) • Zero telemetry</span>
+        <span>Bản xem trước <code>v0.2.0-preview.1</code> • <a href="https://github.com/Miniks040506/MiVirDe-docs/releases/tag/v0.2.0-preview.1" target="_blank" rel="noopener">GitHub Releases</a></span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="Mục lục trang">
+      <div class="toc-title">Trên trang này</div>
+      <ul class="toc-list"></ul>
+    </aside>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

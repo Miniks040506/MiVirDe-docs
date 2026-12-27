@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cài Đặt MiVirDe — Tài liệu MiVirDe</title>
+  <meta name="description" content="Hướng dẫn cài đặt từng bước MiVirDe v0.2.0-preview.1 trên Windows 11, macOS và Linux, xác minh SHA-256 và chẩn đoán bằng mvd doctor.">
+  <meta property="og:title" content="Cài Đặt MiVirDe — MiVirDe Docs">
+  <meta property="og:description" content="Hướng dẫn cài đặt từng bước MiVirDe v0.2.0-preview.1 trên Windows 11, macOS và Linux, xác minh SHA-256 và chẩn đoán bằng mvd doctor.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/hero-security-suite.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="menu-btn" data-menu-toggle type="button" aria-label="Mở menu">Menu</button>
+        <a class="brand" href="./">
+          <img src="assets/logo.svg" alt="MiVirDe logo">
+          <span>MiVirDe Docs</span>
+          <span class="brand-badge">v0.2.0-preview.1</span>
+        </a>
+      </div>
+      <div class="header-actions">
+        <button class="search-trigger" data-search-open type="button" aria-label="Tìm kiếm tài liệu">
+          <span class="search-text">Tìm lệnh, cờ, cấu hình...</span>
+          <span class="kbd-group"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+        </button>
+        <a class="icon-btn" href="https://github.com/Miniks040506/MiVirDe-docs/releases/tag/v0.2.0-preview.1" target="_blank" rel="noopener">Tải Release</a>
+        <a class="icon-btn" href="https://github.com/Miniks040506/MiVirDe-docs" target="_blank" rel="noopener">GitHub</a>
+        <button class="icon-btn" data-theme-toggle type="button">Sáng</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Điều hướng tài liệu">
+      <div class="nav-group"><div class="nav-group-title">Bắt đầu</div><ul class="nav-list"><li><a class="nav-link" aria-current="page" href="index.html"><span>Cài Đặt MiVirDe</span><span class="nav-tag">Start</span></a></li><li><a class="nav-link" href="quickstart.html"><span>Bắt Đầu Nhanh (5 phút)</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Bảo vệ & Diệt virus</div><ul class="nav-list"><li><a class="nav-link" href="antivirus.html"><span>Quét Mã Độc & Cách Ly</span></a></li><li><a class="nav-link" href="realtime-canary.html"><span>Thời Gian Thực & Canary</span><span class="nav-tag">Prev</span></a></li><li><a class="nav-link" href="tui-guide.html"><span>Giao Diện mvd-tui</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Tiện ích hệ thống</div><ul class="nav-list"><li><a class="nav-link" href="vault-shredder.html"><span>Két .mvdv & Hủy File</span></a></li><li><a class="nav-link" href="optimizer.html"><span>Tối Ưu Hệ Thống</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Tham chiếu & Kỹ thuật</div><ul class="nav-list"><li><a class="nav-link" href="cli-reference.html"><span>Tham Chiếu CLI (mvd)</span></a></li><li><a class="nav-link" href="architecture.html"><span>Kiến Trúc & Hiệu Năng</span></a></li><li><a class="nav-link" href="troubleshooting.html"><span>Cấu Hình & Sự Cố</span></a></li></ul></div>
+    </aside>
+
+    <main class="content">
+      <div class="eyebrow">Bắt đầu &bull; Trang đầu cài đặt</div>
+      <h1>Cài Đặt MiVirDe</h1>
+      <p class="lead">Hướng dẫn chi tiết tải, xác minh mã băm, cấu hình và chạy thử MiVirDe trên máy của bạn chỉ trong vài phút.</p>
+
+      
+<section class="hero-card">
+  <div>
+    <div class="eyebrow" style="margin-bottom:6px;">Windows 11 &bull; macOS 14+ &bull; Linux (PAL)</div>
+    <h2 style="margin:0 0 10px;border:0;padding:0;font-size:1.45rem;">Bộ công cụ bảo mật &amp; tối ưu native bằng Rust, chỉ ~16.8 MB RAM nền</h2>
+    <p style="margin:0 0 14px;color:var(--text-muted);font-size:14.6px;">
+      <strong>MiVirDe</strong> kết hợp trình quét mã độc 4 lớp (<code>BinaryFuse8</code> + <code>YARA-X</code> + phân tích tĩnh <code>goblin</code> + bẫy Canary), két mã hóa <code>.mvdv</code>, máy hủy file nhận diện SSD/NVMe và giao diện <code>mvd-tui</code> gọn nhẹ — <strong>không telemetry</strong>, không cần tài khoản đám mây.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/Miniks040506/MiVirDe-docs/releases/download/v0.2.0-preview.1/MiVirDe-v0.2.0-preview.1-windows-x86_64.zip">Tải Windows x86_64 (.zip)</a>
+      <a class="btn" href="quickstart.html">Bắt đầu nhanh (5 phút)</a>
+      <a class="btn" href="https://github.com/Miniks040506/MiVirDe-docs/releases/tag/v0.2.0-preview.1" target="_blank" rel="noopener">Ghi chú phát hành</a>
+    </div>
+  </div>
+  <figure class="hero-media">
+    <img src="assets/img/hero-security-suite.jpg" alt="Biểu trưng bảo mật MiVirDe">
+  </figure>
+</section>
+
+<div class="callout warning"><div class="callout-title">Lưu ý minh bạch: Bản xem trước v0.2.0-preview.1 &amp; trạng thái kiểm toán GĐ 4</div><p>Bản phát hành <code>v0.2.0-preview.1</code> được công bố sớm cùng báo cáo kiểm toán Giai đoạn 4 (<code>docs/REVIEWS/GD4_review.md</code>). Hiện còn <strong>8 lỗi [P0-Blocker]</strong> và <strong>8 lỗi [P1-High]</strong> đang chờ vá (gồm bài test <code>canary_sim</code> trên Windows và độ trễ khởi động lạnh <code>435.98 ms &ge; 150 ms</code>). <strong>Không dùng làm lớp bảo vệ duy nhất trên máy sản xuất</strong>; hãy chạy thử song song với Windows Defender và theo dõi mục <a href='architecture.html#trang-thai-kiem-toan'>Trạng thái kiểm toán</a>.</p></div>
+
+<div class="card-grid">
+  <div class="card">
+    <h3>Daemon Idle RSS</h3>
+    <div class="metric-val">16.77 MiB</div>
+    <p>Trần GĐ 4: <code>&lt; 32.00 MiB</code> (<code>bench-v02</code>)</p>
+  </div>
+  <div class="card">
+    <h3>Daemon Idle CPU</h3>
+    <div class="metric-val">0.00%</div>
+    <p>Đo trong 10 giây tĩnh (trần <code>&lt; 0.10%</code>)</p>
+  </div>
+  <div class="card">
+    <h3>Active mvd-tui RSS</h3>
+    <div class="metric-val">6.57 MiB</div>
+    <p>Đóng UI giải phóng về <code>0 MB</code></p>
+  </div>
+  <div class="card">
+    <h3>Cold Startup (P1-12)</h3>
+    <div class="metric-val bad">435.98 ms</div>
+    <p>Trần: <code>&lt; 150 ms</code> (đang tối ưu)</p>
+  </div>
+</div>
+
+<h2 id="yeu-cau-he-thong">Yêu cầu hệ thống</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Hệ điều hành</th><th>Kiến trúc</th><th>Phân phối hiện tại</th><th>Ghi chú</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Windows 11 / 10 (64-bit)</strong></td><td><code>x86_64</code></td><td><span class="pill pill-ok">Gói .zip sẵn</span></td><td>Chạy song song Windows Defender; quyền Admin chỉ cần cho ETW và một số tác vụ hệ thống.</td></tr>
+      <tr><td><strong>macOS 14+</strong></td><td><code>arm64</code> / <code>x86_64</code></td><td><span class="pill pill-warn">Biên dịch nguồn</span></td><td>Cần Rust <code>1.95+</code>. Lưu ý lỗi <strong>P0-7</strong> trên watcher <code>FSEvents</code> đang chờ vá.</td></tr>
+      <tr><td><strong>Linux (glibc 2.31+)</strong></td><td><code>x86_64</code> / <code>arm64</code></td><td><span class="pill pill-warn">Biên dịch nguồn</span></td><td>Cần Rust <code>1.95+</code>. Lưu ý lỗi <strong>P1-10</strong> trên <code>fanotify</code> đang chờ vá.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="cai-dat-theo-hdh">Hướng dẫn cài đặt từng bước</h2>
+<p>Chọn hệ điều hành của bạn bên dưới (lựa chọn sẽ được ghi nhớ đồng bộ trên mọi trang tài liệu).</p>
+
+<div class="tabs" data-sync="os">
+  <div class="tab-list" role="tablist" aria-label="Chọn hệ điều hành">
+    <button class="tab-btn" type="button" role="tab" data-tab="windows" aria-selected="true">Windows 11 (Khuyên dùng)</button>
+    <button class="tab-btn" type="button" role="tab" data-tab="macos" aria-selected="false">macOS 14+</button>
+    <button class="tab-btn" type="button" role="tab" data-tab="linux" aria-selected="false">Linux</button>
+  </div>
+
+  <div class="tab-panel active" data-panel="windows">
+    <ol class="steps">
+      <li class="step">
+        <h3>Tải gói cài đặt &amp; tệp checksum</h3>
+        <p>Tải <code>MiVirDe-v0.2.0-preview.1-windows-x86_64.zip</code> (<code>7.28 MiB</code>) và <a href="https://github.com/Miniks040506/MiVirDe-docs/releases/download/v0.2.0-preview.1/SHA256SUMS.txt">SHA256SUMS.txt</a> từ GitHub Releases, hoặc chạy trực tiếp bằng PowerShell:</p>
+        <div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>New-Item -ItemType Directory -Force -Path C:\Tools\MiVirDe | Out-Null
+Invoke-WebRequest -Uri &quot;https://github.com/Miniks040506/MiVirDe-docs/releases/download/v0.2.0-preview.1/MiVirDe-v0.2.0-preview.1-windows-x86_64.zip&quot; -OutFile &quot;$env:TEMP\MiVirDe.zip&quot;
+Invoke-WebRequest -Uri &quot;https://github.com/Miniks040506/MiVirDe-docs/releases/download/v0.2.0-preview.1/SHA256SUMS.txt&quot; -OutFile &quot;$env:TEMP\SHA256SUMS.txt&quot;</code></pre></div>
+        <div class="callout info"><div class="callout-title">Cảnh báo SmartScreen (Unknown Publisher)</div><p>Bản preview chưa được ký số Authenticode (dự kiến ký ở GĐ 8 <code>v1.0.0</code>). Nếu Windows SmartScreen hiện cảnh báo, hãy xác minh đúng mã SHA-256 ở Bước 2 trước khi cho phép chạy.</p></div>
+      </li>
+      <li class="step">
+        <h3>Xác minh tính toàn vẹn SHA-256</h3>
+        <p>Giải nén vào <code>C:\Tools\MiVirDe</code> rồi kiểm tra khớp từng ký tự với bảng mã băm chính thức phía dưới:</p>
+        <div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>Expand-Archive -Path &quot;$env:TEMP\MiVirDe.zip&quot; -DestinationPath &quot;C:\Tools\MiVirDe&quot; -Force
+Get-FileHash &quot;$env:TEMP\MiVirDe.zip&quot; -Algorithm SHA256
+Get-FileHash C:\Tools\MiVirDe\mvd.exe, C:\Tools\MiVirDe\mvd-daemon.exe, C:\Tools\MiVirDe\mvd-tui.exe -Algorithm SHA256</code></pre></div>
+      </li>
+      <li class="step">
+        <h3>Thêm thư mục vào biến môi trường PATH</h3>
+        <p>Mở PowerShell (không cần Admin cho User PATH) để gọi <code>mvd</code> ở bất kỳ thư mục nào:</p>
+        <div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>$current = [Environment]::GetEnvironmentVariable(&quot;Path&quot;, &quot;User&quot;)
+if ($current -notlike &quot;*C:\Tools\MiVirDe*&quot;) {
+  [Environment]::SetEnvironmentVariable(&quot;Path&quot;, &quot;$current;C:\Tools\MiVirDe&quot;, &quot;User&quot;)
+}
+# Đóng và mở lại cửa sổ terminal, sau đó kiểm tra:
+mvd --version</code></pre></div>
+      </li>
+      <li class="step">
+        <h3>Tạo tệp cấu hình <code>config.toml</code></h3>
+        <p>Sao chép <code>config.example.toml</code> thành <code>config.toml</code> (mặc định bật <code>av</code> và <code>sys_utils</code>; <code>watch</code>/<code>canary</code>/<code>ml</code> tắt để bạn chủ động bật khi sẵn sàng):</p>
+        <div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>Copy-Item C:\Tools\MiVirDe\config.example.toml C:\Tools\MiVirDe\config.toml
+notepad C:\Tools\MiVirDe\config.toml</code></pre></div>
+      </li>
+      <li class="step">
+        <h3>Khởi động dịch vụ nền &amp; chạy chẩn đoán</h3>
+        <p>Khởi chạy <code>mvd-daemon</code> với tệp cấu hình vừa tạo, sau đó chạy <code>mvd doctor</code> và <code>mvd status</code>:</p>
+        <div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>mvd daemon start --config C:\Tools\MiVirDe\config.toml
+mvd doctor
+mvd status
+mvd tui</code></pre></div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="tab-panel" data-panel="macos">
+    <div class="callout warning"><div class="callout-title">Ghi chú macOS 14+</div><p>Chưa có bản đóng gói <code>.pkg</code>/<code>.dmg</code> ở mốc <code>v0.2.0-preview.1</code>. Kho mã nguồn chính hiện đang ở chế độ <strong>Private</strong> trong giai đoạn preview (không clone <code>MiVirDe-docs</code> vì kho đó chỉ chứa tài liệu &amp; bản phát hành nhị phân). Khi có quyền truy cập mã nguồn, hãy biên dịch theo các bước bên dưới và <strong>chưa bật</strong> real-time <code>FSEvents</code> cho tới khi bản vá <strong>P0-7</strong> được phát hành.</p></div>
+    <ol class="steps">
+      <li class="step">
+        <h3>Cài Xcode Command Line Tools &amp; Rust 1.95+</h3>
+        <div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>xcode-select --install
+curl --proto &#x27;=https&#x27; --tlsv1.2 -sSf https://sh.rustup.rs | sh
+rustup update stable &amp;&amp; rustc --version</code></pre></div>
+      </li>
+      <li class="step">
+        <h3>Clone kho mã nguồn (cần quyền truy cập) &amp; biên dịch Release</h3>
+        <div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code># Thay &lt;SOURCE_REPO_URL&gt; bằng URL kho mã nguồn riêng tư mà bạn được cấp quyền
+git clone &lt;SOURCE_REPO_URL&gt;
+cd MiVirDe
+cargo build --release -p mvd-daemon -p mvd-cli -p mvd-tui</code></pre></div>
+      </li>
+      <li class="step">
+        <h3>Cài nhị phân vào <code>~/.local/bin</code></h3>
+        <div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>mkdir -p ~/.local/bin
+cp target/release/mvd target/release/mvd-daemon target/release/mvd-tui ~/.local/bin/
+export PATH=&quot;$HOME/.local/bin:$PATH&quot;
+mvd --version &amp;&amp; mvd doctor</code></pre></div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="tab-panel" data-panel="linux">
+    <div class="callout warning"><div class="callout-title">Ghi chú Linux (PAL Tier-1b)</div><p>Hỗ trợ Linux đang ở lớp PAL; lưu ý lỗi <strong>P1-10</strong> khiến <code>fanotify</code> chưa nhận diện đầy đủ sự kiện xóa/đổi tên tệp mồi canary. Kho mã nguồn chính hiện đang ở chế độ <strong>Private</strong> trong giai đoạn preview (không clone <code>MiVirDe-docs</code>). Khi có quyền truy cập mã nguồn, bạn có thể tự biên dịch như sau:</p></div>
+    <ol class="steps">
+      <li class="step">
+        <h3>Cài công cụ biên dịch &amp; Rust 1.95+</h3>
+        <div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code># Debian / Ubuntu
+sudo apt-get update &amp;&amp; sudo apt-get install -y build-essential pkg-config git curl
+curl --proto &#x27;=https&#x27; --tlsv1.2 -sSf https://sh.rustup.rs | sh
+rustc --version</code></pre></div>
+      </li>
+      <li class="step">
+        <h3>Biên dịch Release &amp; chạy thử</h3>
+        <div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code># Thay &lt;SOURCE_REPO_URL&gt; bằng URL kho mã nguồn riêng tư mà bạn được cấp quyền
+git clone &lt;SOURCE_REPO_URL&gt;
+cd MiVirDe
+cargo build --release -p mvd-daemon -p mvd-cli -p mvd-tui
+install -Dm755 target/release/mvd target/release/mvd-daemon target/release/mvd-tui -t ~/.local/bin
+mvd --version &amp;&amp; mvd doctor</code></pre></div>
+      </li>
+    </ol>
+  </div>
+</div>
+
+<h2 id="xac-minh-sha256">Bảng mã băm SHA-256 chính thức (v0.2.0-preview.1)</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Tệp phát hành</th><th>Kích thước</th><th>SHA-256 (chữ thường)</th></tr></thead>
+    <tbody>
+      <tr><td><code>MiVirDe-v0.2.0-preview.1-windows-x86_64.zip</code></td><td>7.28 MiB (7,637,911 B)</td><td><code>c9860a4ea7e4749181fab8fb4a35c74db9e3cc4eda9f7a7fc777def3545e80a1</code></td></tr>
+      <tr><td><code>mvd.exe</code></td><td>2.19 MiB (2,295,296 B)</td><td><code>6b1e75e95606a470f449cd10c649b10d17f9c34b0ef9f36feb26442e1b61d6e1</code></td></tr>
+      <tr><td><code>mvd-daemon.exe</code></td><td>16.46 MiB (17,256,960 B)</td><td><code>930c8649548b9df23e676a807dd9c65af7ad11582414c4b3b2a917524e23a0ec</code></td></tr>
+      <tr><td><code>mvd-tui.exe</code></td><td>1.48 MiB (1,553,408 B)</td><td><code>988496166bb59bda98941f6f8d6bd71fd8b8873ff8e828f67bd19a6cf57075ba</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="kiem-tra-doctor">Kiểm tra sức khỏe hệ thống bằng <code>mvd doctor</code></h2>
+<p>Lệnh <code>mvd doctor</code> (hỗ trợ <code>--json</code>) kiểm tra ngay phiên bản HĐH, quyền Administrator/root, cổng 53 DNS, ACL ống IPC, trạng thái Windows Defender, ổ đĩa hệ thống (NVMe/SSD/HDD, TRIM, BitLocker/FileVault/LUKS) và backend watcher.</p>
+
+<figure class="doc-figure"><img src="assets/img/screen-install-doctor.svg" alt="Kết quả thật của lệnh mvd doctor --json trên Windows 11 Pro build 26300" loading="lazy"><figcaption>Đầu ra JSON đo thực tế trên Windows 11 Pro (build 26300, Medium-IL) ngày 2026-12-27. Bấm vào ảnh để phóng to.</figcaption></figure>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Trường JSON</th><th>Ý nghĩa</th><th>Hành động khi cần</th></tr></thead>
+    <tbody>
+      <tr><td><code>defender_status</code></td><td><code>Running</code> nghĩa là MiVirDe đang chung sống thụ động an toàn với Windows Defender.</td><td>Không cần tắt Defender.</td></tr>
+      <tr><td><code>ipc_endpoint_acl</code></td><td>Trạng thái phân quyền Named Pipe / UDS (<code>NotRunning</code> khi daemon chưa chạy).</td><td>Chạy <code>mvd daemon start</code> để tạo pipe với ACL.</td></tr>
+      <tr><td><code>pinned_feed_keys</code></td><td>Số khóa Ed25519 ghim sẵn để xác thực feed <code>.mvdfeed</code> (<code>0</code> = fail-closed).</td><td>Chỉ nạp feed do bạn tin tưởng khi đã ghim khóa.</td></tr>
+      <tr><td><code>watcher_backend</code> / <code>attribution_mode</code></td><td>Chế độ giám sát và quy kết PID (<code>RestartManager</code> khi không có quyền Admin).</td><td>Chạy elevated để bật ETW (sau khi vá P1-11).</td></tr>
+      <tr><td><code>ml_onnx_compiled</code></td><td>Cờ biên dịch tính năng <code>ml-onnx</code>.</td><td>Lưu ý bug <strong>P2-18</strong>: bản preview đang gán cứng <code>false</code>.</td></tr>
+      <tr><td><code>system_volume_media</code> / <code>system_volume_fde</code></td><td>Nhận diện NVMe/SSD/HDD, TRIM và BitLocker/FileVault/LUKS.</td><td>Bật BitLocker nếu <code>Disabled</code> để bảo vệ dữ liệu xóa trên SSD.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="bien-dich-tu-nguon">Biên dịch từ mã nguồn &amp; tính năng tùy chọn <code>ml-onnx</code></h2>
+<p>Workspace yêu cầu <strong>Rust 1.95+</strong> (edition <code>2024</code>, resolver <code>3</code>). Bộ chấm điểm học máy ONNX được tách sau cờ Cargo tùy chọn <code>ml-onnx</code> để người dùng không bật ML không phải gánh thêm thư viện runtime:</p>
+<div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code># Bản chuẩn gọn nhẹ (mặc định)
+cargo build --release -p mvd-daemon -p mvd-cli -p mvd-tui
+
+# Bật thêm tính năng biên dịch ml-onnx tùy chọn trên mvd-av
+cargo build --release -p mvd-av --features ml-onnx
+
+# Kiểm tra định dạng, lint và chính sách giấy phép
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo deny check</code></pre></div>
+
+<h2 id="go-cai-dat">Gỡ cài đặt sạch sẽ</h2>
+<p>Vì bản preview không ghi Registry hay cài dịch vụ hệ thống tự động, bạn chỉ cần dừng daemon và xóa thư mục cài đặt:</p>
+<div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>mvd daemon stop
+Remove-Item -Recurse -Force C:\Tools\MiVirDe
+# (Tùy chọn) xóa dữ liệu cục bộ nếu bạn muốn xóa sạch cache/log/quarantine
+# Xóa khỏi User PATH trong System Properties -&gt; Environment Variables</code></pre></div>
+
+
+      <nav class="page-nav" aria-label="Chuyển trang">
+        
+        <a class="next" href="quickstart.html"><span class="dir">Trang tiếp &rarr;</span><span class="lbl">Bắt Đầu Nhanh (5 phút)</span></a>
+      </nav>
+
+      <footer class="site-footer">
+        <span>MiVirDe — GPL-3.0-or-later (<code>mvd-ipc</code>: MIT OR Apache-2.0) • Zero telemetry</span>
+        <span>Bản xem trước <code>v0.2.0-preview.1</code> • <a href="https://github.com/Miniks040506/MiVirDe-docs/releases/tag/v0.2.0-preview.1" target="_blank" rel="noopener">GitHub Releases</a></span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="Mục lục trang">
+      <div class="toc-title">Trên trang này</div>
+      <ul class="toc-list"></ul>
+    </aside>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

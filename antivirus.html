@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quét Mã Độc &amp; Cách Ly — Tài liệu MiVirDe</title>
+  <meta name="description" content="Chi tiết đường ống quét 4 lớp, bảng chấm điểm minh bạch, kho cách ly AEAD .mvdq, allowlist BLAKE3 và feed Ed25519 ngoại tuyến.">
+  <meta property="og:title" content="Quét Mã Độc &amp; Cách Ly — MiVirDe Docs">
+  <meta property="og:description" content="Chi tiết đường ống quét 4 lớp, bảng chấm điểm minh bạch, kho cách ly AEAD .mvdq, allowlist BLAKE3 và feed Ed25519 ngoại tuyến.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/hero-security-suite.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="menu-btn" data-menu-toggle type="button" aria-label="Mở menu">Menu</button>
+        <a class="brand" href="./">
+          <img src="assets/logo.svg" alt="MiVirDe logo">
+          <span>MiVirDe Docs</span>
+          <span class="brand-badge">v0.2.0-preview.1</span>
+        </a>
+      </div>
+      <div class="header-actions">
+        <button class="search-trigger" data-search-open type="button" aria-label="Tìm kiếm tài liệu">
+          <span class="search-text">Tìm lệnh, cờ, cấu hình...</span>
+          <span class="kbd-group"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+        </button>
+        <a class="icon-btn" href="https://github.com/Miniks040506/MiVirDe-docs/releases/tag/v0.2.0-preview.1" target="_blank" rel="noopener">Tải Release</a>
+        <a class="icon-btn" href="https://github.com/Miniks040506/MiVirDe-docs" target="_blank" rel="noopener">GitHub</a>
+        <button class="icon-btn" data-theme-toggle type="button">Sáng</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Điều hướng tài liệu">
+      <div class="nav-group"><div class="nav-group-title">Bắt đầu</div><ul class="nav-list"><li><a class="nav-link" href="index.html"><span>Cài Đặt MiVirDe</span><span class="nav-tag">Start</span></a></li><li><a class="nav-link" href="quickstart.html"><span>Bắt Đầu Nhanh (5 phút)</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Bảo vệ & Diệt virus</div><ul class="nav-list"><li><a class="nav-link" aria-current="page" href="antivirus.html"><span>Quét Mã Độc & Cách Ly</span></a></li><li><a class="nav-link" href="realtime-canary.html"><span>Thời Gian Thực & Canary</span><span class="nav-tag">Prev</span></a></li><li><a class="nav-link" href="tui-guide.html"><span>Giao Diện mvd-tui</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Tiện ích hệ thống</div><ul class="nav-list"><li><a class="nav-link" href="vault-shredder.html"><span>Két .mvdv & Hủy File</span></a></li><li><a class="nav-link" href="optimizer.html"><span>Tối Ưu Hệ Thống</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Tham chiếu & Kỹ thuật</div><ul class="nav-list"><li><a class="nav-link" href="cli-reference.html"><span>Tham Chiếu CLI (mvd)</span></a></li><li><a class="nav-link" href="architecture.html"><span>Kiến Trúc & Hiệu Năng</span></a></li><li><a class="nav-link" href="troubleshooting.html"><span>Cấu Hình & Sự Cố</span></a></li></ul></div>
+    </aside>
+
+    <main class="content">
+      <div class="eyebrow">Bảo vệ &amp; Diệt virus</div>
+      <h1>Quét Mã Độc & Cách Ly</h1>
+      <p class="lead">Cách mvd-av phát hiện mã độc với bằng chứng giải thích rõ ràng, cách ly an toàn chống TOCTOU và quản lý ngoại lệ theo mã băm.</p>
+
+      
+<p>Engine diệt virus <code>mvd-av</code> quét tệp qua luồng đệm <code>64 KiB</code> cố định (tuyệt đối không <code>mmap</code> bừa tệp người dùng đang sửa đổi) để giữ bộ nhớ nền nhỏ gọn và không gây đứng tiến trình.</p>
+
+<figure class="doc-figure"><img src="assets/img/av-pipeline-visual.jpg" alt="Minh họa 4 tầng kiểm tra mã độc nối tiếp" loading="lazy"><figcaption>Minh họa trực quan chuỗi lọc 4 lớp nối tiếp của MiVirDe: tiền lọc an toàn, băm IOC, luật YARA-X và phân tích tĩnh heuristics.</figcaption></figure>
+
+<h2 id="duong-ong-4-lop">Đường ống phát hiện 4 lớp</h2>
+<figure class="doc-figure"><img src="assets/img/diagram-av-pipeline.svg" alt="Sơ đồ đường ống phát hiện mã độc mvd-av" loading="lazy"><figcaption>Sơ đồ chi tiết từng tầng xử lý, điểm số và đường bảo vệ song song Stage 4 Canary.</figcaption></figure>
+
+<ul>
+  <li><strong>Lớp 0 — Handle an toàn &amp; cache gia tăng:</strong> Mở bằng cờ chặn symlink (<code>O_NOFOLLOW</code> / <code>FILE_FLAG_OPEN_REPARSE_POINT</code>), bỏ qua cloud placeholder (OneDrive/iCloud) trừ khi truyền <code>--scan-cloud-placeholders</code>, kiểm tra allowlist ghim <code>BLAKE3</code>, và dùng cache NTFS USN Journal / <code>(dev, ino, mtime, size, epoch)</code> để bỏ qua tệp chưa đổi.</li>
+  <li><strong>Lớp 1 — Băm kép &amp; bộ lọc <code>BinaryFuse8</code>:</strong> Đọc 1 lượt tính đồng thời <code>BLAKE3</code>, <code>SHA-256</code> và bảng tần suất byte 256-bin. Tra <code>BinaryFuse8</code> (<code>~3 MB</code> cho 2 triệu IOC) rồi xác nhận chính xác trong <code>redb</code> để triệt tiêu báo nhầm của bộ lọc xác suất.</li>
+  <li><strong>Lớp 2 — Luật <code>yara-x</code> (<code>.yarc</code>):</strong> Nạp nóng qua <code>ArcSwap</code> không ngắt luồng quét, giới hạn cứng <code>5s/tệp</code>, trả rõ tên rule và vị trí byte khớp.</li>
+  <li><strong>Lớp 3 — Heuristics tĩnh (<code>goblin</code>) &amp; chữ ký OS:</strong> Kiểm tra cấu trúc PE/Mach-O/ELF, entropy, đuôi kép, ký tự đảo chiều <code>U+202E</code>, ADS ẩn NTFS. Xác minh chữ ký số HĐH (<code>WinVerifyTrust</code> / <code>SecStaticCodeCheckValidity</code>) để giảm báo nhầm mà không bao giờ che giấu mã độc xác nhận.</li>
+  <li><strong>ML tùy chọn (<code>ml-onnx</code>):</strong> Chỉ chạy khi đặc trưng tĩnh nằm ở vùng mơ hồ <code>25..70</code>, tự xả <code>ort::Session</code> sau <code>60s</code> rảnh.</li>
+</ul>
+
+<h2 id="bang-cham-diem">Bảng chấm điểm minh bạch (Explainable Verdict)</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Mã tín hiệu</th><th>Điều kiện kích hoạt</th><th>Điểm</th><th>Ghi chú</th></tr></thead>
+    <tbody>
+      <tr><td><code>IOC_SHA256_MATCH</code></td><td>Khớp chính xác bảng <code>ioc_sha256</code> trong <code>redb</code></td><td><strong>+100</strong></td><td>Mã độc xác nhận</td></tr>
+      <tr><td><code>YARA_CRITICAL</code></td><td>Luật YARA gắn nhãn <code>severity=critical</code></td><td><strong>+100</strong></td><td>Mã độc xác nhận</td></tr>
+      <tr><td><code>YARA_HIGH</code> / <code>YARA_MEDIUM</code></td><td>Luật YARA nhãn <code>high</code> / <code>medium</code></td><td><strong>+65 / +30</strong></td><td>Cộng dồn bằng chứng</td></tr>
+      <tr><td><code>MAGIC_EXT_MISMATCH</code></td><td>Header thực thi nằm dưới đuôi <code>.pdf</code>, <code>.jpg</code>, <code>.docx</code></td><td><strong>+45</strong></td><td>Giả mạo định dạng</td></tr>
+      <tr><td><code>DOUBLE_EXT_EXEC</code></td><td>Đuôi kép kiểu <code>invoice.pdf.exe</code></td><td><strong>+35</strong></td><td>Kỹ nghệ xã hội</td></tr>
+      <tr><td><code>RTL_OVERRIDE_NAME</code></td><td>Tên tệp chứa ký tự đảo chiều Unicode <code>U+202E</code></td><td><strong>+40</strong></td><td>Đánh lừa phần mở rộng</td></tr>
+      <tr><td><code>ENTROPY_PACKED_CODE</code></td><td>Entropy phân vùng mã thực thi <code>&gt; 7.2</code> bits/byte</td><td><strong>+25</strong></td><td>Nghi packer/mã hóa</td></tr>
+      <tr><td><code>PE_INJECTION_IMPORTS</code></td><td>Tổ hợp API tiêm tiến trình (<code>VirtualAllocEx</code> + <code>WPM</code>...)</td><td><strong>+30</strong></td><td>Process injection</td></tr>
+      <tr><td><code>PE_ANOMALY_HEADERS</code> / <code>MACHO_UNSIGNED_EXEC</code></td><td>Cấu trúc section bất thường / Mach-O không ký kèm xattr</td><td><strong>+20</strong></td><td>Tín hiệu phụ</td></tr>
+      <tr><td><code>NTFS_HIDDEN_ADS_EXEC</code></td><td>Tệp thực thi giấu trong NTFS Alternate Data Stream</td><td><strong>+50</strong></td><td>Ẩn mình trên Windows</td></tr>
+      <tr><td><code>ONNX_ML_HIGH</code> / <code>ONNX_ML_MED</code></td><td>Xác suất ML <code>&ge; 0.90</code> / <code>0.75..0.90</code> (khi bật <code>ml-onnx</code>)</td><td><strong>+55 / +25</strong></td><td>Chỉ vùng <code>25..70</code></td></tr>
+      <tr><td><code>TRUSTED_OS_SIGNATURE</code></td><td>Chữ ký Authenticode / Developer ID hợp lệ</td><td><strong>-40</strong></td><td>Chỉ trừ điểm heuristics</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><strong>Ngưỡng phân loại:</strong> <code>0–39</code> Clean &bull; <code>40–69</code> Suspicious (Warn) &bull; <code>70–99</code> High-Confidence Threat &bull; <code>&ge; 100</code> Confirmed Malware.</p>
+
+<h2 id="lenh-quet">Các lệnh quét (<code>mvd scan</code>)</h2>
+<div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code># Quét nhanh một thư mục
+mvd scan C:\Users\alice\Downloads --quick
+
+# Quét sâu toàn bộ + tự cách ly tệp xác nhận mã độc
+mvd scan C:\Data --full --quarantine
+
+# Quét gia tăng (bỏ qua tệp sạch chưa đổi qua USN/cache)
+mvd scan D:\Projects --incremental --no-heuristics
+
+# Thử mở rộng ML tùy chọn (khi đã biên dịch ml-onnx)
+mvd scan C:\Downloads --ml --json</code></pre></div>
+
+<h2 id="kho-cach-ly">Kho cách ly mã hóa (<code>.mvdq</code>)</h2>
+<p>Mọi tệp cách ly đều được mã hóa bằng <code>XChaCha20-Poly1305</code>, thao tác khóa handle chống TOCTOU và ghi nhật ký 2 pha trong <code>state.redb</code> để tự phục hồi nếu mất điện giữa chừng.</p>
+<div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>mvd quarantine list
+mvd quarantine inspect &lt;UUID&gt;
+mvd quarantine file C:\path\to\suspect.bin
+mvd quarantine restore &lt;UUID&gt; --to C:\SafeTest --allowlist
+mvd quarantine shred &lt;UUID&gt; --yes</code></pre></div>
+
+<h2 id="allowlist">Ngoại lệ ghim băm (<code>allowlist</code>)</h2>
+<p>Thay vì bỏ qua cả thư mục (dễ bị mã độc lợi dụng), MiVirDe ghim đúng mã băm <code>BLAKE3</code> của tệp. Nếu tệp bị chỉnh sửa dù 1 byte, mục allowlist tự động mất hiệu lực:</p>
+<div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>mvd allowlist list
+mvd allowlist add C:\Tools\my_tool.exe --reason &quot;Internal signed utility&quot;
+mvd allowlist remove &lt;ID_OR_HASH&gt;</code></pre></div>
+
+<h2 id="feed-ky-so">Feed chữ ký ngoại tuyến (<code>.mvdfeed</code>)</h2>
+<p>Định dạng <code>MVDF</code> kiểm tra chữ ký <code>Ed25519</code>, giới hạn giải nén Zstd <code>256 MiB</code> và chặn hạ cấp <code>epoch</code>. Bản preview giữ <code>PINNED_FEED_PUBLIC_KEYS = []</code> (chế độ <em>fail-closed</em>, không tự tin bất kỳ feed không rõ nguồn gốc nào):</p>
+<div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>mvd feeds status
+mvd feeds import C:\OfflineFeeds\ioc-pack.mvdfeed --offline</code></pre></div>
+
+
+      <nav class="page-nav" aria-label="Chuyển trang">
+        <a class="prev" href="quickstart.html"><span class="dir">&larr; Trang trước</span><span class="lbl">Bắt Đầu Nhanh (5 phút)</span></a>
+        <a class="next" href="realtime-canary.html"><span class="dir">Trang tiếp &rarr;</span><span class="lbl">Thời Gian Thực & Canary</span></a>
+      </nav>
+
+      <footer class="site-footer">
+        <span>MiVirDe — GPL-3.0-or-later (<code>mvd-ipc</code>: MIT OR Apache-2.0) • Zero telemetry</span>
+        <span>Bản xem trước <code>v0.2.0-preview.1</code> • <a href="https://github.com/Miniks040506/MiVirDe-docs/releases/tag/v0.2.0-preview.1" target="_blank" rel="noopener">GitHub Releases</a></span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="Mục lục trang">
+      <div class="toc-title">Trên trang này</div>
+      <ul class="toc-list"></ul>
+    </aside>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

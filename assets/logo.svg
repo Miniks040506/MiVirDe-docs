@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="MiVirDe logo">
+  <defs>
+    <linearGradient id="mvd-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3fb950"/>
+      <stop offset="100%" stop-color="#58a6ff"/>
+    </linearGradient>
+    <radialGradient id="mvd-glow" cx="50%" cy="42%" r="46%">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="6" y="6" width="128" height="128" rx="28" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+  <rect x="8" y="8" width="124" height="124" rx="26" fill="url(#mvd-glow)"/>
+  <path d="M70 25 L105 38.5 V68 C105 90.5 89 107 70 115 C51 107 35 90.5 35 68 V38.5 Z" fill="#161b22" stroke="#e6edf3" stroke-width="2.75" stroke-linejoin="round"/>
+  <path d="M70 33 L97 43.5 V67.5 C97 85 84.5 98.5 70 105.5 C55.5 98.5 43 85 43 67.5 V43.5 Z" fill="none" stroke="#30363d" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M51 79 V52 L70 68 L89 52 V79" fill="none" stroke="url(#mvd-accent)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M70 81.5 L76.5 88 L70 94.5 L63.5 88 Z" fill="url(#mvd-accent)"/>
+</svg>

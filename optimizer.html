@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tối Ưu Hệ Thống (Zero Snake Oil) — Tài liệu MiVirDe</title>
+  <meta name="description" content="Bộ dọn rác theo allowlist cứng, trình kiểm tra khởi động Autoruns hoàn tác được và phân tích ổ đĩa song song.">
+  <meta property="og:title" content="Tối Ưu Hệ Thống (Zero Snake Oil) — MiVirDe Docs">
+  <meta property="og:description" content="Bộ dọn rác theo allowlist cứng, trình kiểm tra khởi động Autoruns hoàn tác được và phân tích ổ đĩa song song.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/hero-security-suite.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="menu-btn" data-menu-toggle type="button" aria-label="Mở menu">Menu</button>
+        <a class="brand" href="./">
+          <img src="assets/logo.svg" alt="MiVirDe logo">
+          <span>MiVirDe Docs</span>
+          <span class="brand-badge">v0.2.0-preview.1</span>
+        </a>
+      </div>
+      <div class="header-actions">
+        <button class="search-trigger" data-search-open type="button" aria-label="Tìm kiếm tài liệu">
+          <span class="search-text">Tìm lệnh, cờ, cấu hình...</span>
+          <span class="kbd-group"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+        </button>
+        <a class="icon-btn" href="https://github.com/Miniks040506/MiVirDe-docs/releases/tag/v0.2.0-preview.1" target="_blank" rel="noopener">Tải Release</a>
+        <a class="icon-btn" href="https://github.com/Miniks040506/MiVirDe-docs" target="_blank" rel="noopener">GitHub</a>
+        <button class="icon-btn" data-theme-toggle type="button">Sáng</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Điều hướng tài liệu">
+      <div class="nav-group"><div class="nav-group-title">Bắt đầu</div><ul class="nav-list"><li><a class="nav-link" href="index.html"><span>Cài Đặt MiVirDe</span><span class="nav-tag">Start</span></a></li><li><a class="nav-link" href="quickstart.html"><span>Bắt Đầu Nhanh (5 phút)</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Bảo vệ & Diệt virus</div><ul class="nav-list"><li><a class="nav-link" href="antivirus.html"><span>Quét Mã Độc & Cách Ly</span></a></li><li><a class="nav-link" href="realtime-canary.html"><span>Thời Gian Thực & Canary</span><span class="nav-tag">Prev</span></a></li><li><a class="nav-link" href="tui-guide.html"><span>Giao Diện mvd-tui</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Tiện ích hệ thống</div><ul class="nav-list"><li><a class="nav-link" href="vault-shredder.html"><span>Két .mvdv & Hủy File</span></a></li><li><a class="nav-link" aria-current="page" href="optimizer.html"><span>Tối Ưu Hệ Thống</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Tham chiếu & Kỹ thuật</div><ul class="nav-list"><li><a class="nav-link" href="cli-reference.html"><span>Tham Chiếu CLI (mvd)</span></a></li><li><a class="nav-link" href="architecture.html"><span>Kiến Trúc & Hiệu Năng</span></a></li><li><a class="nav-link" href="troubleshooting.html"><span>Cấu Hình & Sự Cố</span></a></li></ul></div>
+    </aside>
+
+    <main class="content">
+      <div class="eyebrow">Tiện ích hệ thống</div>
+      <h1>Tối Ưu Hệ Thống (Zero Snake Oil)</h1>
+      <p class="lead">Giải phóng dung lượng thật từ rác phát triển & cache trình duyệt mà không đụng registry, mật khẩu hay cookie.</p>
+
+      
+<p>Triết lý của <code>mvd optimize</code> là <strong>Zero Snake Oil</strong>: tuyệt đối không có "dọn Registry giả", không có "tăng tốc RAM" (việc xả file cache HĐH thực chất làm máy chậm hơn) và không xóa mù DLL hệ thống.</p>
+
+<h2 id="don-rac-allowlist">Bộ dọn rác theo danh sách trắng cứng</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Được phép quét &amp; dọn (allowlist)</th><th>Tuyệt đối KHÔNG chạm tới</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>
+          <ul>
+            <li>Rust/Cargo <code>target/</code> cũ (nằm cạnh <code>Cargo.toml</code>)</li>
+            <li>Cache gói: <code>npm</code>, <code>pnpm</code>, <code>yarn</code>, <code>pip</code>, <code>uv</code>, Gradle/Maven, Go, Xcode <code>DerivedData</code></li>
+            <li>Thư mục tạm hệ thống (<code>%TEMP%</code> tệp không bị khóa &gt; 24h)</li>
+            <li>Chỉ disk cache trình duyệt: <code>Cache</code>, <code>Code Cache</code>, <code>GPUCache</code></li>
+          </ul>
+        </td>
+        <td>
+          <ul>
+            <li>Cookies, phiên đăng nhập, mật khẩu đã lưu</li>
+            <li>Lịch sử duyệt web, dấu trang (bookmarks), IndexedDB / localStorage</li>
+            <li>Windows Registry &amp; thư viện hệ thống</li>
+            <li>Tệp cá nhân ngoài danh sách trắng</li>
+          </ul>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="lenh-optimize">Lệnh dọn rác, kiểm tra khởi động &amp; phân tích ổ đĩa</h2>
+<div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code># 1. Xem trước những gì có thể dọn (mặc định an toàn — KHÔNG xóa)
+mvd optimize scan --older-than 14 --dev-root D:\Projects
+
+# 2. Dọn thử (--dry-run mặc định) / đưa vào Thùng rác / xóa hẳn
+mvd optimize clean --dry-run
+mvd optimize clean --trash --older-than 14 --dev-root D:\Projects
+mvd optimize clean --apply --older-than 30 --dev-root D:\Projects
+
+# 3. Trình kiểm tra khởi động kiểu Autoruns (tắt/bật hoàn tác được)
+mvd optimize startup list --user-only --check-ioc
+mvd optimize startup disable &lt;ID&gt;
+mvd optimize startup enable &lt;ID&gt;
+
+# 4. Phân tích dung lượng song song (không đếm trùng hardlink, chống lặp symlink)
+mvd optimize disk D:\Projects --top 20</code></pre></div>
+
+<div class="callout warning"><div class="callout-title">Lưu ý bản preview (Hồi quy P2-21)</div><p>Mục khởi động nằm trong thư mục Startup toàn máy trên Windows (<code>%ProgramData%\Microsoft\Windows\Start Menu\Programs\Startup\</code>) hiện bị từ chối nhầm do bộ kiểm tra critical path và sẽ rollback sạch (không mất dữ liệu). Các mục HKCU/HKLM Run, Task Scheduler và User Startup folder hoạt động bình thường.</p></div>
+
+
+      <nav class="page-nav" aria-label="Chuyển trang">
+        <a class="prev" href="vault-shredder.html"><span class="dir">&larr; Trang trước</span><span class="lbl">Két .mvdv & Hủy File</span></a>
+        <a class="next" href="cli-reference.html"><span class="dir">Trang tiếp &rarr;</span><span class="lbl">Tham Chiếu CLI (mvd)</span></a>
+      </nav>
+
+      <footer class="site-footer">
+        <span>MiVirDe — GPL-3.0-or-later (<code>mvd-ipc</code>: MIT OR Apache-2.0) • Zero telemetry</span>
+        <span>Bản xem trước <code>v0.2.0-preview.1</code> • <a href="https://github.com/Miniks040506/MiVirDe-docs/releases/tag/v0.2.0-preview.1" target="_blank" rel="noopener">GitHub Releases</a></span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="Mục lục trang">
+      <div class="toc-title">Trên trang này</div>
+      <ul class="toc-list"></ul>
+    </aside>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

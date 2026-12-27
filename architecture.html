@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiến Trúc, Bảo Mật &amp; Hiệu Năng — Tài liệu MiVirDe</title>
+  <meta name="description" content="Kiến trúc micro-daemon 9 crate, giấy phép GPL-3.0 / MIT+Apache-2.0, giao thức MVD1, benchmark đo thật và trạng thái kiểm toán GĐ 4.">
+  <meta property="og:title" content="Kiến Trúc, Bảo Mật &amp; Hiệu Năng — MiVirDe Docs">
+  <meta property="og:description" content="Kiến trúc micro-daemon 9 crate, giấy phép GPL-3.0 / MIT+Apache-2.0, giao thức MVD1, benchmark đo thật và trạng thái kiểm toán GĐ 4.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/hero-security-suite.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="menu-btn" data-menu-toggle type="button" aria-label="Mở menu">Menu</button>
+        <a class="brand" href="./">
+          <img src="assets/logo.svg" alt="MiVirDe logo">
+          <span>MiVirDe Docs</span>
+          <span class="brand-badge">v0.2.0-preview.1</span>
+        </a>
+      </div>
+      <div class="header-actions">
+        <button class="search-trigger" data-search-open type="button" aria-label="Tìm kiếm tài liệu">
+          <span class="search-text">Tìm lệnh, cờ, cấu hình...</span>
+          <span class="kbd-group"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+        </button>
+        <a class="icon-btn" href="https://github.com/Miniks040506/MiVirDe-docs/releases/tag/v0.2.0-preview.1" target="_blank" rel="noopener">Tải Release</a>
+        <a class="icon-btn" href="https://github.com/Miniks040506/MiVirDe-docs" target="_blank" rel="noopener">GitHub</a>
+        <button class="icon-btn" data-theme-toggle type="button">Sáng</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Điều hướng tài liệu">
+      <div class="nav-group"><div class="nav-group-title">Bắt đầu</div><ul class="nav-list"><li><a class="nav-link" href="index.html"><span>Cài Đặt MiVirDe</span><span class="nav-tag">Start</span></a></li><li><a class="nav-link" href="quickstart.html"><span>Bắt Đầu Nhanh (5 phút)</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Bảo vệ & Diệt virus</div><ul class="nav-list"><li><a class="nav-link" href="antivirus.html"><span>Quét Mã Độc & Cách Ly</span></a></li><li><a class="nav-link" href="realtime-canary.html"><span>Thời Gian Thực & Canary</span><span class="nav-tag">Prev</span></a></li><li><a class="nav-link" href="tui-guide.html"><span>Giao Diện mvd-tui</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Tiện ích hệ thống</div><ul class="nav-list"><li><a class="nav-link" href="vault-shredder.html"><span>Két .mvdv & Hủy File</span></a></li><li><a class="nav-link" href="optimizer.html"><span>Tối Ưu Hệ Thống</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Tham chiếu & Kỹ thuật</div><ul class="nav-list"><li><a class="nav-link" href="cli-reference.html"><span>Tham Chiếu CLI (mvd)</span></a></li><li><a class="nav-link" aria-current="page" href="architecture.html"><span>Kiến Trúc & Hiệu Năng</span></a></li><li><a class="nav-link" href="troubleshooting.html"><span>Cấu Hình & Sự Cố</span></a></li></ul></div>
+    </aside>
+
+    <main class="content">
+      <div class="eyebrow">Kỹ thuật &amp; Minh bạch</div>
+      <h1>Kiến Trúc, Bảo Mật & Hiệu Năng</h1>
+      <p class="lead">Toàn cảnh thiết kế nội bộ, mô hình phân quyền RBAC, kết quả đo hiệu năng độc lập và lộ trình tới v1.0.0.</p>
+
+      
+<p>MiVirDe tách biệt hoàn toàn lớp giao diện (CLI/TUI/Desktop tương lai) khỏi dịch vụ bảo vệ nền <code>mvd-daemon</code> qua giao thức nhị phân <code>MVD1</code> có xác thực danh tính từ kernel hệ điều hành.</p>
+
+<figure class="doc-figure"><img src="assets/img/diagram-architecture.svg" alt="Sơ đồ kiến trúc 4 lớp của MiVirDe" loading="lazy"><figcaption>Tất cả crate nghiệp vụ không dùng unsafe (trừ lớp trừu tượng HĐH mvd-pal duy nhất). Riêng mvd-ipc cấp phép kép MIT OR Apache-2.0 để cho phép UI/plugin bên ngoài.</figcaption></figure>
+
+<h2 id="cau-truc-crate">9 crate trong workspace &amp; giấy phép</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Crate</th><th>Giấy phép</th><th>Trách nhiệm</th></tr></thead>
+    <tbody>
+      <tr><td><code>mvd-core</code></td><td>GPL-3.0-or-later</td><td>Đọc <code>config.toml</code> nghiêm ngặt, chuẩn hóa đường dẫn, xác thực Ed25519, logging.</td></tr>
+      <tr><td><code>mvd-pal</code></td><td>GPL-3.0-or-later</td><td>Lớp trừu tượng HĐH duy nhất chứa <code>unsafe</code> có kiểm soát (DPAPI/Keychain, IOCTL, watcher, chữ ký số).</td></tr>
+      <tr><td><code>mvd-ipc</code></td><td><strong>MIT OR Apache-2.0</strong></td><td>Khung nhị phân <code>MVD1</code> (12B header + <code>postcard</code>), RBAC 3 tầng, 0 phụ thuộc GPL/LGPL.</td></tr>
+      <tr><td><code>mvd-av</code></td><td>GPL-3.0-or-later</td><td><code>BinaryFuse8</code>, <code>yara-x</code>, <code>goblin</code>, <code>.mvdq</code>, <code>.mvdfeed</code>, Real-Time, Canary, <code>ml-onnx</code> tùy chọn.</td></tr>
+      <tr><td><code>mvd-sys-utils</code></td><td>GPL-3.0-or-later</td><td>Két <code>.mvdv</code>, Shredder SSD-aware, Cleaner, Autoruns Startup, Disk Analyzer.</td></tr>
+      <tr><td><code>mvd-daemon</code></td><td>GPL-3.0-or-later</td><td>Micro-daemon Tokio 2 luồng, <code>ServiceRegistry</code> cô lập lỗi, <code>EventBus</code> trần 1.024 sự kiện.</td></tr>
+      <tr><td><code>mvd-cli</code></td><td>GPL-3.0-or-later</td><td>Ứng dụng CLI mỏng <code>mvd</code> (<code>clap v4</code>).</td></tr>
+      <tr><td><code>mvd-tui</code></td><td>GPL-3.0-or-later</td><td>Giao diện terminal <code>mvd-tui</code> (<code>ratatui 0.30</code>).</td></tr>
+      <tr><td><code>xtask</code></td><td>GPL-3.0-or-later</td><td>Tự động build feed mẫu &amp; chạy benchmark kiểm tra trần RSS/CPU/tốc độ.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="ipc-va-stride">Bảo mật IPC &amp; Tóm tắt STRIDE</h2>
+<ul>
+  <li><strong>Khung <code>MVD1</code> giới hạn chặt:</strong> Trần khung <code>4 MiB</code>, trần giải nén <code>16 MiB</code> chặn bom nén Zstd.</li>
+  <li><strong>Xác thực từ kernel:</strong> Windows Named Pipe + SID/impersonate; macOS <code>LOCAL_PEERCRED</code>; Linux <code>SO_PEERCRED</code>.</li>
+  <li><strong>Zero Telemetry:</strong> Không kéo thư viện HTTP/telemetry trong daemon lõi; <code>cargo deny check</code> đạt xanh cả chế độ mặc định và <code>--all-features</code>.</li>
+</ul>
+
+<h2 id="benchmark">Số đo hiệu năng thực tế</h2>
+<figure class="doc-figure"><img src="assets/img/chart-benchmarks.svg" alt="Biểu đồ benchmark MiVirDe so với trần mục tiêu" loading="lazy"><figcaption>Dữ liệu đo độc lập trên Windows 11 Pro (build 26300): Daemon Idle RSS, Active TUI RSS, Idle CPU đều dưới trần rất sâu; Cold startup 435.98 ms hiện vượt trần 150 ms (P1-12).</figcaption></figure>
+
+<h2 id="trang-thai-kiem-toan">Trạng thái kiểm toán Giai đoạn 4 (Minh bạch 100%)</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Hạng mục kiểm tra</th><th>Kết quả</th><th>Chi tiết</th></tr></thead>
+    <tbody>
+      <tr><td><code>cargo fmt --all -- --check</code></td><td><span class="pill pill-ok">PASS</span></td><td>0 sai lệch định dạng.</td></tr>
+      <tr><td><code>cargo clippy --workspace --all-targets -- -D warnings</code></td><td><span class="pill pill-ok">PASS</span></td><td>0 cảnh báo trên cả mặc định và <code>ml-onnx</code>.</td></tr>
+      <tr><td><code>cargo deny check</code> (+ <code>--all-features</code>)</td><td><span class="pill pill-ok">PASS</span></td><td><code>advisories/bans/licenses/sources ok</code> (có cảnh báo trùng crate <code>windows 0.61.3/0.62.2</code> do <code>ferrisetw</code>).</td></tr>
+      <tr><td><code>cargo test --workspace --no-fail-fast</code></td><td><span class="pill pill-fail">FAIL</span></td><td><code>127 passed, 1 failed</code> (<code>canary_sim</code>: <code>284.14 ms &gt; 250 ms</code>; chạy đơn luồng timeout 5s).</td></tr>
+      <tr><td><code>xtask bench-v02 --skip-build</code></td><td><span class="pill pill-fail">FAIL P1-12</span></td><td><code>16.77 MiB</code> RSS / <code>0.00%</code> CPU / <code>6.57 MiB</code> TUI PASS, nhưng <strong>Cold startup <code>435.98 ms &ge; 150 ms</code></strong>.</td></tr>
+      <tr><td>Rà soát bí mật, PII, mã độc, telemetry</td><td><span class="pill pill-ok">PASS</span></td><td>0 khóa thật, 0 PII, 0 telemetry, chỉ chuỗi test EICAR ghép động trong <code>#[cfg(test)]</code>.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><strong>Phán quyết GĐ 4:</strong> <em>Chưa đạt để sang GĐ 5 (<code>v0.3.0</code>)</em>. Báo cáo chi tiết từng dòng <code>file:line</code> và cách tái hiện nằm trong <code>docs/REVIEWS/GD4_review.md</code>.</p>
+
+<h2 id="lo-trinh">Lộ trình phát triển</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Mốc</th><th>Trọng tâm</th><th>Trần RSS nền</th><th>Trạng thái</th></tr></thead>
+    <tbody>
+      <tr><td><code>v0.1.0</code> (GĐ 1–3)</td><td>Daemon, IPC, AV 4 lớp, <code>.mvdv</code>, Shredder, Optimizer, CLI</td><td><code>&lt; 25 MB</code></td><td><span class="pill pill-ok">Đạt (16.24 MiB)</span></td></tr>
+      <tr><td><code>v0.2.0</code> (GĐ 4)</td><td>Real-Time Watch, Canary, <code>ml-onnx</code>, <code>mvd-tui</code></td><td><code>&lt; 32 MB</code></td><td><span class="pill pill-warn">Đang vá P0/P1</span></td></tr>
+      <tr><td><code>v0.3.0</code> (GĐ 5)</td><td>Tường lửa phiên động (WFP/pf/nftables) + Local DNS Proxy DoH/DoT/DoQ + FST</td><td><code>&lt; 38 MB</code></td><td><span class="pill pill-info">Kế hoạch</span></td></tr>
+      <tr><td><code>v0.4.0</code> (GĐ 6)</td><td>Kho mật khẩu <code>.mvdp</code> (KDBX 4.x) + WireGuard VPN / Kill Switch</td><td><code>&lt; 38 MB</code></td><td><span class="pill pill-info">Kế hoạch</span></td></tr>
+      <tr><td><code>v1.0.0</code> (GĐ 7–8)</td><td>Sandbox worker, Desktop Tauri v2, Fuzzing, Ký số Authenticode / Notarization</td><td><code>&lt; 40 MB</code></td><td><span class="pill pill-info">Kế hoạch</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+      <nav class="page-nav" aria-label="Chuyển trang">
+        <a class="prev" href="cli-reference.html"><span class="dir">&larr; Trang trước</span><span class="lbl">Tham Chiếu CLI (mvd)</span></a>
+        <a class="next" href="troubleshooting.html"><span class="dir">Trang tiếp &rarr;</span><span class="lbl">Cấu Hình & Sự Cố</span></a>
+      </nav>
+
+      <footer class="site-footer">
+        <span>MiVirDe — GPL-3.0-or-later (<code>mvd-ipc</code>: MIT OR Apache-2.0) • Zero telemetry</span>
+        <span>Bản xem trước <code>v0.2.0-preview.1</code> • <a href="https://github.com/Miniks040506/MiVirDe-docs/releases/tag/v0.2.0-preview.1" target="_blank" rel="noopener">GitHub Releases</a></span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="Mục lục trang">
+      <div class="toc-title">Trên trang này</div>
+      <ul class="toc-list"></ul>
+    </aside>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

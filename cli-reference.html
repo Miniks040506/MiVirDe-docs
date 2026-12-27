@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tham Chiếu CLI (mvd) — Tài liệu MiVirDe</title>
+  <meta name="description" content="Đầy đủ cờ toàn cục, cây lệnh mvd, bảng mã thoát ổn định 0..=7 và mẫu script PowerShell/Bash.">
+  <meta property="og:title" content="Tham Chiếu CLI (mvd) — MiVirDe Docs">
+  <meta property="og:description" content="Đầy đủ cờ toàn cục, cây lệnh mvd, bảng mã thoát ổn định 0..=7 và mẫu script PowerShell/Bash.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/hero-security-suite.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="menu-btn" data-menu-toggle type="button" aria-label="Mở menu">Menu</button>
+        <a class="brand" href="./">
+          <img src="assets/logo.svg" alt="MiVirDe logo">
+          <span>MiVirDe Docs</span>
+          <span class="brand-badge">v0.2.0-preview.1</span>
+        </a>
+      </div>
+      <div class="header-actions">
+        <button class="search-trigger" data-search-open type="button" aria-label="Tìm kiếm tài liệu">
+          <span class="search-text">Tìm lệnh, cờ, cấu hình...</span>
+          <span class="kbd-group"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+        </button>
+        <a class="icon-btn" href="https://github.com/Miniks040506/MiVirDe-docs/releases/tag/v0.2.0-preview.1" target="_blank" rel="noopener">Tải Release</a>
+        <a class="icon-btn" href="https://github.com/Miniks040506/MiVirDe-docs" target="_blank" rel="noopener">GitHub</a>
+        <button class="icon-btn" data-theme-toggle type="button">Sáng</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Điều hướng tài liệu">
+      <div class="nav-group"><div class="nav-group-title">Bắt đầu</div><ul class="nav-list"><li><a class="nav-link" href="index.html"><span>Cài Đặt MiVirDe</span><span class="nav-tag">Start</span></a></li><li><a class="nav-link" href="quickstart.html"><span>Bắt Đầu Nhanh (5 phút)</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Bảo vệ & Diệt virus</div><ul class="nav-list"><li><a class="nav-link" href="antivirus.html"><span>Quét Mã Độc & Cách Ly</span></a></li><li><a class="nav-link" href="realtime-canary.html"><span>Thời Gian Thực & Canary</span><span class="nav-tag">Prev</span></a></li><li><a class="nav-link" href="tui-guide.html"><span>Giao Diện mvd-tui</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Tiện ích hệ thống</div><ul class="nav-list"><li><a class="nav-link" href="vault-shredder.html"><span>Két .mvdv & Hủy File</span></a></li><li><a class="nav-link" href="optimizer.html"><span>Tối Ưu Hệ Thống</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Tham chiếu & Kỹ thuật</div><ul class="nav-list"><li><a class="nav-link" aria-current="page" href="cli-reference.html"><span>Tham Chiếu CLI (mvd)</span></a></li><li><a class="nav-link" href="architecture.html"><span>Kiến Trúc & Hiệu Năng</span></a></li><li><a class="nav-link" href="troubleshooting.html"><span>Cấu Hình & Sự Cố</span></a></li></ul></div>
+    </aside>
+
+    <main class="content">
+      <div class="eyebrow">Tham chiếu kỹ thuật</div>
+      <h1>Tham Chiếu CLI (mvd)</h1>
+      <p class="lead">Tài liệu tra cứu nhanh toàn bộ lệnh con, tham số và mã thoát của trình khách mvd.</p>
+
+      
+<p>Tất cả lệnh <code>mvd</code> tuân theo cấu trúc nhất quán từ <code>crates/mvd-cli/src/cli.rs</code>, hỗ trợ đầu ra máy đọc được <code>--json</code> và bảng mã thoát cố định phù hợp CI/CD.</p>
+
+<h2 id="co-toan-cuc">Cờ toàn cục (Global Flags)</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Cờ</th><th>Mô tả</th></tr></thead>
+    <tbody>
+      <tr><td><code>--json</code></td><td>Xuất duy nhất JSON hợp lệ ra <code>stdout</code> (thông báo/chẩn đoán đi ra <code>stderr</code>).</td></tr>
+      <tr><td><code>-q</code>, <code>--quiet</code></td><td>Ẩn các thông báo tiến trình không thiết yếu.</td></tr>
+      <tr><td><code>-v</code>, <code>--verbose</code></td><td>Tăng chi tiết log chẩn đoán (<code>-vv</code> để bật trace).</td></tr>
+      <tr><td><code>--socket &lt;PATH&gt;</code></td><td>Ghi đè đường dẫn Named Pipe / Unix Domain Socket mặc định.</td></tr>
+      <tr><td><code>--no-color</code></td><td>Tắt mã màu ANSI (cũng tự động tôn trọng biến môi trường <code>NO_COLOR</code>).</td></tr>
+      <tr><td><code>--timeout &lt;MS&gt;</code></td><td>Giới hạn thời gian RPC (mặc định <code>10000 ms</code>; <code>120000 ms</code> cho shred/optimize; miễn trừ khi stream quét).</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="cay-lenh">Cây lệnh <code>mvd</code> đầy đủ (v0.2.0-preview.1)</h2>
+<div class="code-block"><div class="code-head"><span>text</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>mvd
+├── status
+├── doctor
+├── tui
+├── daemon
+│   ├── start [--config &lt;PATH&gt;] [--foreground]
+│   ├── stop
+│   ├── restart [--config &lt;PATH&gt;]
+│   └── reload
+├── scan &lt;PATH&gt;... [--quick | --full | --incremental] [--no-heuristics] [--ml] [--quarantine] [--scan-cloud-placeholders]
+├── watch {status | enable [--root &lt;DIR&gt;]... | disable | events [--follow] [--limit &lt;N&gt;]}
+├── canary {status | deploy [--root &lt;DIR&gt;]... | verify | reset | respond &lt;ALERT_ID&gt; &lt;terminate|quarantine|resume|allowlist|keep&gt;}
+├── quarantine
+│   ├── list
+│   ├── inspect &lt;ID&gt;
+│   ├── restore &lt;ID&gt; [--to &lt;PATH&gt;] [--overwrite] [--allowlist] [--keep-exec]
+│   ├── shred &lt;ID&gt; [--yes]
+│   └── file &lt;PATH&gt; [--force-hardlink]
+├── feeds {status | import &lt;FILE&gt; [--offline]}
+├── allowlist {list | add &lt;PATH&gt; --reason &lt;STR&gt; | remove &lt;TARGET&gt;}
+├── vault
+│   ├── create &lt;FILE&gt; [--cipher xchacha20|aes256gcm] [--kdf interactive|moderate|paranoid] [--password-stdin]
+│   ├── add &lt;FILE&gt; &lt;PATH&gt;... [--password-stdin]
+│   ├── extract &lt;FILE&gt; [ITEM] --to &lt;DIR&gt; [--overwrite] [--password-stdin]
+│   ├── list &lt;FILE&gt; [--password-stdin]
+│   ├── lock &lt;FILE&gt; | unlock &lt;FILE&gt; [--password-stdin]
+│   ├── passwd &lt;FILE&gt; [--kdf &lt;PROFILE&gt;] [--password-stdin]
+│   └── verify &lt;FILE&gt; [--password-stdin]
+├── shred &lt;PATH&gt;... [--passes &lt;N&gt;] [--dry-run] [--force-overwrite] [--yes]
+└── optimize
+    ├── scan [--older-than &lt;DAYS&gt;] [--dev-root &lt;DIR&gt;]...
+    ├── clean [--dry-run | --apply | --trash] [--older-than &lt;DAYS&gt;] [--dev-root &lt;DIR&gt;]...
+    ├── startup [list [--user-only] [--check-ioc] | disable &lt;ID&gt; | enable &lt;ID&gt;]
+    └── disk &lt;PATH&gt; [--top &lt;N&gt;]</code></pre></div>
+
+<h2 id="lenh-daemon">Ví dụ điều khiển daemon</h2>
+<div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>mvd daemon start --config C:\Tools\MiVirDe\config.toml
+mvd daemon reload
+mvd daemon restart --config C:\Tools\MiVirDe\config.toml
+mvd daemon stop</code></pre></div>
+
+<h2 id="ma-thoat">Bảng mã thoát ổn định (Exit Codes <code>0..=7</code>)</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Mã</th><th>Tên hằng</th><th>Ý nghĩa</th></tr></thead>
+    <tbody>
+      <tr><td><code>0</code></td><td><code>CleanOk</code></td><td>Thành công; lượt quét không phát hiện mối đe dọa.</td></tr>
+      <tr><td><code>1</code></td><td><code>GenericError</code></td><td>Lỗi I/O hoặc lỗi runtime không mong đợi.</td></tr>
+      <tr><td><code>2</code></td><td><code>UsageError</code></td><td>Sai cú pháp dòng lệnh hoặc cấu hình <code>config.toml</code>.</td></tr>
+      <tr><td><code>3</code></td><td><code>ThreatsDetected</code></td><td>Quét hoàn tất và tìm thấy <code>&ge; 1</code> mục Suspicious / Threat / Malware.</td></tr>
+      <tr><td><code>4</code></td><td><code>DaemonUnreachable</code></td><td>Không thấy pipe/socket hoặc <code>mvd-daemon</code> chưa chạy.</td></tr>
+      <tr><td><code>5</code></td><td><code>PermissionDenied</code></td><td>Tài khoản gọi không đủ quyền RBAC cho thao tác yêu cầu.</td></tr>
+      <tr><td><code>6</code></td><td><code>IntegrityError</code></td><td>Lỗi chữ ký Ed25519, xác thực AEAD hoặc hạ cấp <code>epoch</code>.</td></tr>
+      <tr><td><code>7</code></td><td><code>UnsafeOperation</code></td><td>Bị hủy vì an toàn (symlink/reparse, SSD multi-pass thiếu <code>--force-overwrite</code>, đường dẫn OS).</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="cong-thuc-json">Ví dụ kết hợp JSON &amp; xử lý mã thoát</h2>
+<div class="tabs">
+  <div class="tab-list" role="tablist">
+    <button class="tab-btn" type="button" role="tab" data-tab="ps" aria-selected="true">PowerShell</button>
+    <button class="tab-btn" type="button" role="tab" data-tab="sh" aria-selected="false">Bash + jq</button>
+  </div>
+  <div class="tab-panel active" data-panel="ps">
+    <div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>$doc = mvd doctor --json | ConvertFrom-Json
+if ($doc.defender_status -eq &quot;Running&quot;) {
+  Write-Host &quot;Defender dang chay song song an toan.&quot;
+}
+mvd scan C:\Downloads --quick --json | Out-Null
+Write-Host &quot;Exit code = $LASTEXITCODE&quot;</code></pre></div>
+  </div>
+  <div class="tab-panel" data-panel="sh">
+    <div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code>mvd doctor --json | jq &#x27;{os: .os_version, fde: .system_volume_fde, media: .system_volume_media}&#x27;
+mvd scan ~/Downloads --quick --json &gt; report.json || code=$?
+echo &quot;mvd exit code: ${code:-0}&quot;</code></pre></div>
+  </div>
+</div>
+
+
+      <nav class="page-nav" aria-label="Chuyển trang">
+        <a class="prev" href="optimizer.html"><span class="dir">&larr; Trang trước</span><span class="lbl">Tối Ưu Hệ Thống</span></a>
+        <a class="next" href="architecture.html"><span class="dir">Trang tiếp &rarr;</span><span class="lbl">Kiến Trúc & Hiệu Năng</span></a>
+      </nav>
+
+      <footer class="site-footer">
+        <span>MiVirDe — GPL-3.0-or-later (<code>mvd-ipc</code>: MIT OR Apache-2.0) • Zero telemetry</span>
+        <span>Bản xem trước <code>v0.2.0-preview.1</code> • <a href="https://github.com/Miniks040506/MiVirDe-docs/releases/tag/v0.2.0-preview.1" target="_blank" rel="noopener">GitHub Releases</a></span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="Mục lục trang">
+      <div class="toc-title">Trên trang này</div>
+      <ul class="toc-list"></ul>
+    </aside>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

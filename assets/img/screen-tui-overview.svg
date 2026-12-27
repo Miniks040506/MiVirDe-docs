@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="Giao diện mô phỏng mvd-tui tab Overview">
+  <defs>
+    <style>
+      .mono { font: 400 12px ui-monospace, 'Cascadia Code', Consolas, monospace; fill: #c9d1d9; }
+      .b { font-weight: 700; }
+      .g { fill: #3fb950; }
+      .bl { fill: #58a6ff; }
+      .y { fill: #d29922; }
+      .r { fill: #f85149; }
+      .d { fill: #8b949e; }
+      .w { fill: #e6edf3; }
+      .hdr { font: 600 12px system-ui, 'Segoe UI', sans-serif; fill: #8b949e; }
+    </style>
+  </defs>
+  <rect width="960" height="540" rx="12" fill="#0b0f14" stroke="#30363d" stroke-width="1.3"/>
+  <!-- Window Bar -->
+  <rect width="960" height="32" rx="12" fill="#161b22"/>
+  <rect y="20" width="960" height="12" fill="#161b22"/>
+  <circle cx="20" cy="16" r="5" fill="#f85149" opacity="0.85"/>
+  <circle cx="36" cy="16" r="5" fill="#d29922" opacity="0.85"/>
+  <circle cx="52" cy="16" r="5" fill="#3fb950" opacity="0.85"/>
+  <text x="480" y="20" text-anchor="middle" class="hdr">mvd-tui — Ratatui Thin Client (RSS thực tế: 6.57 MiB / 15 MiB)</text>
+  <line x1="0" y1="32" x2="960" y2="32" stroke="#30363d"/>
+
+  <!-- Top Chrome -->
+  <rect x="16" y="46" width="928" height="52" rx="6" fill="#10161d" stroke="#30363d"/>
+  <text x="28" y="68" class="mono"><tspan class="w b">MiVirDe v0.2.0</tspan>  <tspan class="g">[AV:ON]</tspan> <tspan class="g">[WATCH:ON]</tspan> <tspan class="y">[CANARY:PREV]</tspan> <tspan class="d">[FW:v0.3]</tspan> <tspan class="d">[DNS:v0.3]</tspan> <tspan class="d">[VPN:v0.4]</tspan>   <tspan class="bl">Daemon: 16.77/32 MB</tspan> | <tspan class="g">CPU: 0.00%</tspan></text>
+  <rect x="24" y="76" width="114" height="18" rx="3" fill="#1f6feb" opacity="0.28" stroke="#58a6ff" stroke-opacity="0.7"/>
+  <text x="32" y="89" class="mono"><tspan class="bl b">[1] Overview</tspan>   <tspan class="d">[2] Scanner   [3] Quarantine   [4] Net &amp; DNS   [5] Utilities   [6] Privacy</tspan></text>
+
+  <!-- Left Panel: Protection Posture + Budget -->
+  <rect x="16" y="110" width="460" height="330" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text x="30" y="132" class="mono"><tspan class="w b">PROTECTION POSTURE</tspan></text>
+  <line x1="30" y1="140" x2="462" y2="140" stroke="#21262d"/>
+  <text x="30" y="164" class="mono"><tspan class="g">[OK]</tspan> Antivirus Engine      BinaryFuse8 + YARA-X</text>
+  <text x="30" y="188" class="mono"><tspan class="g">[OK]</tspan> Real-Time Watch       ReadDirectoryChangesW</text>
+  <text x="30" y="212" class="mono"><tspan class="y">[!] </tspan> Ransomware Canary     RestartManager fallback</text>
+  <text x="30" y="236" class="mono"><tspan class="g">[OK]</tspan> System Utilities      Vault / Shred / Clean</text>
+  <text x="30" y="260" class="mono"><tspan class="d">[--]</tspan> Firewall &amp; DNS        Lộ trình GĐ 5 (v0.3.0)</text>
+  <text x="30" y="284" class="mono"><tspan class="d">[--]</tspan> Pass &amp; WireGuard VPN  Lộ trình GĐ 6 (v0.4.0)</text>
+
+  <text x="30" y="324" class="mono"><tspan class="w b">DAEMON RESOURCE BUDGET (số đo bench-v02)</tspan></text>
+  <line x1="30" y1="332" x2="462" y2="332" stroke="#21262d"/>
+  <text x="30" y="356" class="mono">RAM: <tspan class="g">16.77 MiB</tspan> / 32.00 MiB ceiling</text>
+  <rect x="30" y="366" width="420" height="12" rx="4" fill="#161b22" stroke="#30363d"/>
+  <rect x="31" y="367" width="219" height="10" rx="3" fill="#3fb950"/>
+  <text x="30" y="398" class="mono">CPU: <tspan class="g">0.0000%</tspan> idle (10s window)</text>
+  <text x="30" y="422" class="mono">RSS Sparkline: <tspan class="bl">▁▁▁▁▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁</tspan></text>
+
+  <!-- Right Panel: Event Feed -->
+  <rect x="490" y="110" width="454" height="330" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text x="504" y="132" class="mono"><tspan class="w b">LIVE SECURITY EVENT FEED</tspan></text>
+  <line x1="504" y1="140" x2="930" y2="140" stroke="#21262d"/>
+  <text x="504" y="164" class="mono"><tspan class="d">10:09:42</tspan> <tspan class="g">[OK]  </tspan> daemon  started (16.77 MiB RSS)</text>
+  <text x="504" y="188" class="mono"><tspan class="d">10:09:45</tspan> <tspan class="g">[OK]  </tspan> doctor  Defender: Running (passive)</text>
+  <text x="504" y="212" class="mono"><tspan class="d">10:10:02</tspan> <tspan class="bl">[INFO]</tspan> watch   debounce=250ms, build skip</text>
+  <text x="504" y="236" class="mono"><tspan class="d">10:10:15</tspan> <tspan class="y">[WARN]</tspan> canary  RestartManager (not admin)</text>
+  <text x="504" y="260" class="mono"><tspan class="d">10:11:04</tspan> <tspan class="g">[OK]  </tspan> scan    C:\Downloads (0 threats)</text>
+  <text x="504" y="284" class="mono"><tspan class="d">10:11:29</tspan> <tspan class="g">[OK]  </tspan> ipc     mvd-tui connected (MVD1)</text>
+  <text x="504" y="308" class="mono"><tspan class="d">10:11:44</tspan> <tspan class="r">[FAIL]</tspan> bench   cold startup 435.98ms*</text>
+  <text x="504" y="332" class="mono"><tspan class="d">10:12:00</tspan> <tspan class="g">[OK]  </tspan> ui      TUI RSS 6.57 MiB &lt; 15 MiB</text>
+  <text x="504" y="394" class="mono"><tspan class="d">*Minh họa từ kết quả kiểm toán GĐ 4 (xem mục Kiến trúc)</tspan></text>
+  <text x="504" y="422" class="mono"><tspan class="d">Quick keys:</tspan> <tspan class="w">[s]</tspan> Scan  <tspan class="w">[w]</tspan> Watch  <tspan class="w">[c]</tspan> Canary Verify</text>
+
+  <!-- Bottom Quick Bar & Footer -->
+  <rect x="16" y="452" width="928" height="34" rx="6" fill="#10161d" stroke="#30363d"/>
+  <text x="28" y="473" class="mono"><tspan class="w b">QUICK ACTIONS:</tspan>  <tspan class="g">[s]</tspan> New Scan   <tspan class="g">[w]</tspan> Toggle Watch   <tspan class="g">[c]</tspan> Verify Canaries   <tspan class="g">[:]</tspan> Command Palette   <tspan class="g">[?]</tspan> Help</text>
+
+  <rect x="16" y="494" width="928" height="32" rx="6" fill="#161b22" stroke="#30363d"/>
+  <text x="28" y="514" class="mono"><tspan class="d">[1-6] Tab  [h/l] Prev/Next  [j/k] Move  [/] Filter  [r] Refresh  [Esc] Clear  [Q] Quit     Events: 0 dropped</tspan></text>
+</svg>

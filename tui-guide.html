@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hướng Dẫn Giao Diện mvd-tui — Tài liệu MiVirDe</title>
+  <meta name="description" content="Khám phá dashboard terminal Ratatui chỉ 6.57 MiB RAM, các tab [1]–[6], bảng phím tắt đầy đủ và xác nhận an toàn 2 bước.">
+  <meta property="og:title" content="Hướng Dẫn Giao Diện mvd-tui — MiVirDe Docs">
+  <meta property="og:description" content="Khám phá dashboard terminal Ratatui chỉ 6.57 MiB RAM, các tab [1]–[6], bảng phím tắt đầy đủ và xác nhận an toàn 2 bước.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/hero-security-suite.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="menu-btn" data-menu-toggle type="button" aria-label="Mở menu">Menu</button>
+        <a class="brand" href="./">
+          <img src="assets/logo.svg" alt="MiVirDe logo">
+          <span>MiVirDe Docs</span>
+          <span class="brand-badge">v0.2.0-preview.1</span>
+        </a>
+      </div>
+      <div class="header-actions">
+        <button class="search-trigger" data-search-open type="button" aria-label="Tìm kiếm tài liệu">
+          <span class="search-text">Tìm lệnh, cờ, cấu hình...</span>
+          <span class="kbd-group"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+        </button>
+        <a class="icon-btn" href="https://github.com/Miniks040506/MiVirDe-docs/releases/tag/v0.2.0-preview.1" target="_blank" rel="noopener">Tải Release</a>
+        <a class="icon-btn" href="https://github.com/Miniks040506/MiVirDe-docs" target="_blank" rel="noopener">GitHub</a>
+        <button class="icon-btn" data-theme-toggle type="button">Sáng</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Điều hướng tài liệu">
+      <div class="nav-group"><div class="nav-group-title">Bắt đầu</div><ul class="nav-list"><li><a class="nav-link" href="index.html"><span>Cài Đặt MiVirDe</span><span class="nav-tag">Start</span></a></li><li><a class="nav-link" href="quickstart.html"><span>Bắt Đầu Nhanh (5 phút)</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Bảo vệ & Diệt virus</div><ul class="nav-list"><li><a class="nav-link" href="antivirus.html"><span>Quét Mã Độc & Cách Ly</span></a></li><li><a class="nav-link" href="realtime-canary.html"><span>Thời Gian Thực & Canary</span><span class="nav-tag">Prev</span></a></li><li><a class="nav-link" aria-current="page" href="tui-guide.html"><span>Giao Diện mvd-tui</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Tiện ích hệ thống</div><ul class="nav-list"><li><a class="nav-link" href="vault-shredder.html"><span>Két .mvdv & Hủy File</span></a></li><li><a class="nav-link" href="optimizer.html"><span>Tối Ưu Hệ Thống</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Tham chiếu & Kỹ thuật</div><ul class="nav-list"><li><a class="nav-link" href="cli-reference.html"><span>Tham Chiếu CLI (mvd)</span></a></li><li><a class="nav-link" href="architecture.html"><span>Kiến Trúc & Hiệu Năng</span></a></li><li><a class="nav-link" href="troubleshooting.html"><span>Cấu Hình & Sự Cố</span></a></li></ul></div>
+    </aside>
+
+    <main class="content">
+      <div class="eyebrow">Giao diện terminal</div>
+      <h1>Hướng Dẫn Giao Diện mvd-tui</h1>
+      <p class="lead">Vận hành MiVirDe nhanh bằng bàn phím (Vim + mũi tên) với tài nguyên siêu nhẹ và giải phóng 0 MB ngay khi đóng.</p>
+
+      
+<p><code>mvd-tui</code> là giao diện terminal viết bằng <code>ratatui 0.30</code> + <code>crossterm 0.29</code>, kết nối 100% qua <code>mvd-ipc</code>. Mức RAM đo thực tế khi hoạt động là <strong><code>6.57 MiB</code></strong> (trần <code>&lt; 15 MiB</code>) và giải phóng về <code>0 MB</code> ngay khi đóng.</p>
+
+<figure class="doc-figure"><img src="assets/img/screen-tui-overview.svg" alt="Mô phỏng giao diện mvd-tui tab Overview" loading="lazy"><figcaption>Bố cục mvd-tui ở tab [1] Overview với thanh trạng thái daemon trực tiếp, danh sách module, bảng sự kiện và thanh phím tắt đáy.</figcaption></figure>
+
+<h2 id="cac-tab">Các tab màn hình (<code>[1]</code>–<code>[6]</code>)</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Tab</th><th>Tên</th><th>Chức năng chính</th><th>Trạng thái</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>1</kbd></td><td><strong>Overview</strong></td><td>Tình trạng module, mức RAM/CPU trực tiếp + sparkline, luồng sự kiện mới nhất, phím tắt nhanh.</td><td><span class="pill pill-ok">Hoạt động</span></td></tr>
+      <tr><td><kbd>2</kbd></td><td><strong>Scanner</strong></td><td>Khởi chạy quét, lọc kết quả, xem giải thích lý do từng cảnh báo, cách ly/allowlist nhanh, xuất JSON.</td><td><span class="pill pill-ok">Hoạt động</span></td></tr>
+      <tr><td><kbd>3</kbd></td><td><strong>Quarantine</strong></td><td>Duyệt các hộp <code>.mvdq</code>, xem metadata đã giải mã, khôi phục hoặc hủy vĩnh viễn (2 bước xác nhận).</td><td><span class="pill pill-ok">Hoạt động</span></td></tr>
+      <tr><td><kbd>4</kbd></td><td><strong>Net &amp; DNS</strong></td><td>Tường lửa theo ứng dụng &amp; Local DNS Proxy (DoH/DoT/DoQ).</td><td><span class="pill pill-info">Lộ trình v0.3.0</span></td></tr>
+      <tr><td><kbd>5</kbd></td><td><strong>Utilities</strong></td><td>3 tab con: Vault (<code>a</code>), Shredder (<code>b</code>), Optimizer (<code>c</code>).</td><td><span class="pill pill-warn">Một phần (P1-14)</span></td></tr>
+      <tr><td><kbd>6</kbd></td><td><strong>Privacy</strong></td><td>Kho mật khẩu <code>.mvdp</code> &amp; WireGuard VPN.</td><td><span class="pill pill-info">Lộ trình v0.4.0</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="phim-tat">Bảng phím tắt đầy đủ (đối chiếu <code>crates/mvd-tui/src/input.rs</code>)</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Ngữ cảnh</th><th>Phím</th><th>Tác dụng</th></tr></thead>
+    <tbody>
+      <tr><td>Toàn cục</td><td><kbd>1</kbd>–<kbd>6</kbd>, <kbd>Tab</kbd>, <kbd>Shift+Tab</kbd>, <kbd>h</kbd>/<kbd>l</kbd>, <kbd>&larr;</kbd>/<kbd>&rarr;</kbd></td><td>Chuyển giữa các tab (trong Utilities, <code>h/l</code> chuyển tab con).</td></tr>
+      <tr><td>Toàn cục</td><td><kbd>/</kbd> &bull; <kbd>:</kbd> &bull; <kbd>?</kbd></td><td>Mở lọc nhanh &bull; Mở Command Palette &bull; Mở bảng trợ giúp.</td></tr>
+      <tr><td>Toàn cục</td><td><kbd>r</kbd> &bull; <kbd>Esc</kbd> &bull; <kbd>Q</kbd> / <kbd>Ctrl+C</kbd></td><td>Làm mới snapshot &bull; Xóa bộ lọc/thông báo &bull; Thoát TUI an toàn.</td></tr>
+      <tr><td>Overview</td><td><kbd>s</kbd> &bull; <kbd>w</kbd> &bull; <kbd>c</kbd></td><td>Mở hộp quét mới &bull; Bật/tắt Real-Time Watch &bull; Kiểm tra toàn vẹn Canary.</td></tr>
+      <tr><td>Scanner</td><td><kbd>j</kbd>/<kbd>k</kbd>, <kbd>g</kbd>/<kbd>G</kbd>, <kbd>n</kbd>, <kbd>Space</kbd></td><td>Di chuyển danh sách, đầu/cuối, quét mới, hủy lượt quét đang chạy.</td></tr>
+      <tr><td>Scanner</td><td><kbd>q</kbd> &bull; <kbd>a</kbd> &bull; <kbd>i</kbd></td><td>Cách ly tệp đang chọn &bull; Thêm Allowlist ghim BLAKE3 &bull; Xuất báo cáo JSON.</td></tr>
+      <tr><td>Quarantine</td><td><kbd>Enter</kbd> &bull; <kbd>R</kbd> &bull; <kbd>d</kbd> / <kbd>Del</kbd></td><td>Xem chi tiết &bull; Hộp xác nhận khôi phục &bull; Hộp xác nhận hủy vĩnh viễn.</td></tr>
+      <tr><td>Utilities</td><td><kbd>a</kbd> / <kbd>b</kbd> / <kbd>c</kbd></td><td>Chọn tab con Vault / Shredder / Optimizer.</td></tr>
+      <tr><td>Utilities</td><td><kbd>u</kbd> &bull; <kbd>o</kbd> &bull; <kbd>S</kbd></td><td>Mở khóa két (tab Vault) &bull; Quét rác (Optimizer) &bull; Tải Startup list.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="command-palette">Lệnh trong Command Palette (<kbd>:</kbd>)</h2>
+<p>Gõ <kbd>:</kbd> ở bất kỳ tab nào để nhập lệnh nhanh giống CLI: <code>scan &lt;đường-dẫn-tuyệt-đối&gt;</code>, <code>watch on|off</code>, <code>canary verify</code>, <code>optimize</code>, <code>startup</code>, <code>r</code>/<code>refresh</code>, <code>q</code>/<code>quit</code>.</p>
+
+<h2 id="an-toan-tuong-tac">Xác nhận 2 bước, <code>NO_COLOR</code> &amp; tự kết nối lại</h2>
+<ul>
+  <li><strong>Không hủy tệp bằng 1 phím bấm:</strong> Mọi thao tác nguy hiểm (xóa hộp cách ly, khôi phục, hủy tệp Shredder) đều mở modal xác nhận 2 bước; riêng Shredder yêu cầu gõ <em>chính xác tên tệp</em>.</li>
+  <li><strong>Chế độ <code>NO_COLOR</code>:</strong> Tự động tôn trọng biến môi trường <code>NO_COLOR=1</code> hoặc cờ <code>mvd --no-color tui</code>.</li>
+  <li><strong>Tự động nối lại:</strong> Khi <code>mvd-daemon</code> khởi động lại, TUI hiển thị trạng thái mất kết nối và tự retry (đã ghi nhận lỗi đồng bộ <strong>P2-17</strong> khi nhận <code>Lagged</code> hoặc reset <code>active_scan_job</code>).</li>
+</ul>
+
+<div class="callout info"><div class="callout-title">Giới hạn UI hiện tại của bản Preview</div><p>Theo báo cáo GĐ 4 (<strong>P1-14</strong>), chưa có phím mở modal <code>ConfirmCanaryAction</code> trực tiếp trong TUI và đường dẫn <code>shred_target</code> / <code>vault_path</code> chưa có hộp chọn tệp tương tác khi chạy live — tạm thời hãy dùng <code>mvd canary respond</code>, <code>mvd shred</code> và <code>mvd vault</code> từ CLI.</p></div>
+
+
+      <nav class="page-nav" aria-label="Chuyển trang">
+        <a class="prev" href="realtime-canary.html"><span class="dir">&larr; Trang trước</span><span class="lbl">Thời Gian Thực & Canary</span></a>
+        <a class="next" href="vault-shredder.html"><span class="dir">Trang tiếp &rarr;</span><span class="lbl">Két .mvdv & Hủy File</span></a>
+      </nav>
+
+      <footer class="site-footer">
+        <span>MiVirDe — GPL-3.0-or-later (<code>mvd-ipc</code>: MIT OR Apache-2.0) • Zero telemetry</span>
+        <span>Bản xem trước <code>v0.2.0-preview.1</code> • <a href="https://github.com/Miniks040506/MiVirDe-docs/releases/tag/v0.2.0-preview.1" target="_blank" rel="noopener">GitHub Releases</a></span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="Mục lục trang">
+      <div class="toc-title">Trên trang này</div>
+      <ul class="toc-list"></ul>
+    </aside>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

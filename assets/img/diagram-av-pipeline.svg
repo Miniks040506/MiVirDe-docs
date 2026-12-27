@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-label="Đường ống phát hiện mã độc 4 lớp MiVirDe">
+  <defs>
+    <marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L10 5 L0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="pr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L10 5 L0 9 z" fill="#f85149"/>
+    </marker>
+    <style>
+      .t { font: 700 17px system-ui, 'Segoe UI', sans-serif; fill: #e6edf3; }
+      .s { font: 400 11.5px system-ui, 'Segoe UI', sans-serif; fill: #8b949e; }
+      .h { font: 700 13px system-ui, 'Segoe UI', sans-serif; fill: #e6edf3; }
+      .k { font: 700 10px ui-monospace, Consolas, monospace; fill: #3fb950; letter-spacing: .06em; }
+      .m { font: 500 10.5px ui-monospace, Consolas, monospace; fill: #9ecbff; }
+    </style>
+  </defs>
+  <rect width="960" height="360" rx="14" fill="#0d1117" stroke="#30363d"/>
+  <text x="28" y="34" class="t">Đường ống phát hiện mã độc đa tầng (mvd-av)</text>
+  <text x="28" y="53" class="s">Đọc luồng đệm 64 KiB duy nhất • Không mmap bừa tệp đang thay đổi • Mọi kết quả đều kèm bằng chứng giải thích minh bạch</text>
+
+  <!-- Stage 0 -->
+  <rect x="28" y="84" width="168" height="148" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="42" y="106" class="k">LỚP 0 • TIỀN LỌC</text>
+  <text x="42" y="126" class="h">Handle an toàn</text>
+  <text x="42" y="148" class="s">• O_NOFOLLOW / Reparse</text>
+  <text x="42" y="166" class="s">• Bỏ cloud placeholder</text>
+  <text x="42" y="184" class="s">• Allowlist ghim BLAKE3</text>
+  <text x="42" y="202" class="s">• Cache USN / dev+ino</text>
+  <text x="42" y="220" class="m">Trúng cache -&gt; Bỏ qua</text>
+
+  <line x1="196" y1="158" x2="218" y2="158" stroke="#58a6ff" stroke-width="1.6" marker-end="url(#pa)"/>
+
+  <!-- Stage 1 -->
+  <rect x="220" y="84" width="174" height="148" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="1.3"/>
+  <text x="234" y="106" class="k">LỚP 1 • IOC HASH</text>
+  <text x="234" y="126" class="h">Băm kép + Fuse8</text>
+  <text x="234" y="148" class="s">• BLAKE3 + SHA-256 1 lượt</text>
+  <text x="234" y="166" class="s">• BinaryFuse8 (~3 MB/2M)</text>
+  <text x="234" y="184" class="s">• Khớp chuẩn bảng redb</text>
+  <text x="234" y="202" class="s">• Feed ký số Ed25519</text>
+  <text x="234" y="220" class="m">Khớp chuẩn: +100 điểm</text>
+
+  <line x1="394" y1="158" x2="416" y2="158" stroke="#58a6ff" stroke-width="1.6" marker-end="url(#pa)"/>
+
+  <!-- Stage 2 -->
+  <rect x="418" y="84" width="168" height="148" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="1.3"/>
+  <text x="432" y="106" class="k" style="fill:#58a6ff">LỚP 2 • YARA-X</text>
+  <text x="432" y="126" class="h">Luật mẫu .yarc</text>
+  <text x="432" y="148" class="s">• Nạp nóng ArcSwap</text>
+  <text x="432" y="166" class="s">• Timeout cứng 5s/tệp</text>
+  <text x="432" y="184" class="s">• Trả tên rule + offset</text>
+  <text x="432" y="202" class="s">• Critical: +100 điểm</text>
+  <text x="432" y="220" class="m">High +65 | Med +30</text>
+
+  <line x1="586" y1="158" x2="608" y2="158" stroke="#58a6ff" stroke-width="1.6" marker-end="url(#pa)"/>
+
+  <!-- Stage 3 -->
+  <rect x="610" y="84" width="174" height="148" rx="10" fill="#161b22" stroke="#d29922" stroke-width="1.3"/>
+  <text x="624" y="106" class="k" style="fill:#d29922">LỚP 3 • HEURISTICS</text>
+  <text x="624" y="126" class="h">goblin + Chữ ký</text>
+  <text x="624" y="148" class="s">• PE / Mach-O / ELF</text>
+  <text x="624" y="166" class="s">• Entropy &gt; 7.2, U+202E</text>
+  <text x="624" y="184" class="s">• Magic lệch, đuôi kép</text>
+  <text x="624" y="202" class="s">• Chữ ký OS hợp lệ: -40</text>
+  <text x="624" y="220" class="m">25..70 -&gt; Gọi ml-onnx?</text>
+
+  <line x1="784" y1="158" x2="806" y2="158" stroke="#58a6ff" stroke-width="1.6" marker-end="url(#pa)"/>
+
+  <!-- Verdict -->
+  <rect x="808" y="84" width="124" height="148" rx="10" fill="#101f17" stroke="#3fb950" stroke-width="1.4"/>
+  <text x="822" y="108" class="k">PHÁN QUYẾT</text>
+  <text x="822" y="132" class="s" style="fill:#3fb950">0–39: Clean</text>
+  <text x="822" y="156" class="s" style="fill:#d29922">40–69: Warn</text>
+  <text x="822" y="180" class="s" style="fill:#f0883e">70–99: Threat</text>
+  <text x="822" y="204" class="s" style="fill:#f85149">100+: Malware</text>
+  <text x="822" y="224" class="m">-> .mvdq AEAD</text>
+
+  <!-- Parallel Canary Bar -->
+  <rect x="28" y="258" width="904" height="74" rx="10" fill="#211316" stroke="#f85149" stroke-opacity="0.75"/>
+  <text x="46" y="282" class="k" style="fill:#f85149">LỚP 4 SONG SONG • BẪY RANSOMWARE CANARY (GĐ 4 PREVIEW)</text>
+  <text x="46" y="302" class="h">Tệp mồi Documents / Desktop / Pictures -> delta_H &gt; 1.5 hoặc &gt;= 2 mồi / 2s -> NtSuspendProcess / SIGSTOP</text>
+  <text x="46" y="320" class="s">Lưu ý soát GĐ 4: mục tiêu đóng băng &lt; 50 ms (ETW); hiện bản preview đang vá lỗi TOCTOU, PID ownership &amp; độ trễ RestartManager (P0-1..P0-8).</text>
+</svg>

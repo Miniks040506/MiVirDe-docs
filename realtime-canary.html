@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thời Gian Thực &amp; Bẫy Canary — Tài liệu MiVirDe</title>
+  <meta name="description" content="Cơ chế theo dõi thời gian thực đa nền tảng, bẫy ransomware Canary, quy tắc chống báo nhầm và lưu ý kiểm toán GĐ 4.">
+  <meta property="og:title" content="Thời Gian Thực &amp; Bẫy Canary — MiVirDe Docs">
+  <meta property="og:description" content="Cơ chế theo dõi thời gian thực đa nền tảng, bẫy ransomware Canary, quy tắc chống báo nhầm và lưu ý kiểm toán GĐ 4.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/hero-security-suite.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="menu-btn" data-menu-toggle type="button" aria-label="Mở menu">Menu</button>
+        <a class="brand" href="./">
+          <img src="assets/logo.svg" alt="MiVirDe logo">
+          <span>MiVirDe Docs</span>
+          <span class="brand-badge">v0.2.0-preview.1</span>
+        </a>
+      </div>
+      <div class="header-actions">
+        <button class="search-trigger" data-search-open type="button" aria-label="Tìm kiếm tài liệu">
+          <span class="search-text">Tìm lệnh, cờ, cấu hình...</span>
+          <span class="kbd-group"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+        </button>
+        <a class="icon-btn" href="https://github.com/Miniks040506/MiVirDe-docs/releases/tag/v0.2.0-preview.1" target="_blank" rel="noopener">Tải Release</a>
+        <a class="icon-btn" href="https://github.com/Miniks040506/MiVirDe-docs" target="_blank" rel="noopener">GitHub</a>
+        <button class="icon-btn" data-theme-toggle type="button">Sáng</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Điều hướng tài liệu">
+      <div class="nav-group"><div class="nav-group-title">Bắt đầu</div><ul class="nav-list"><li><a class="nav-link" href="index.html"><span>Cài Đặt MiVirDe</span><span class="nav-tag">Start</span></a></li><li><a class="nav-link" href="quickstart.html"><span>Bắt Đầu Nhanh (5 phút)</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Bảo vệ & Diệt virus</div><ul class="nav-list"><li><a class="nav-link" href="antivirus.html"><span>Quét Mã Độc & Cách Ly</span></a></li><li><a class="nav-link" aria-current="page" href="realtime-canary.html"><span>Thời Gian Thực & Canary</span><span class="nav-tag">Prev</span></a></li><li><a class="nav-link" href="tui-guide.html"><span>Giao Diện mvd-tui</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Tiện ích hệ thống</div><ul class="nav-list"><li><a class="nav-link" href="vault-shredder.html"><span>Két .mvdv & Hủy File</span></a></li><li><a class="nav-link" href="optimizer.html"><span>Tối Ưu Hệ Thống</span></a></li></ul></div><div class="nav-group"><div class="nav-group-title">Tham chiếu & Kỹ thuật</div><ul class="nav-list"><li><a class="nav-link" href="cli-reference.html"><span>Tham Chiếu CLI (mvd)</span></a></li><li><a class="nav-link" href="architecture.html"><span>Kiến Trúc & Hiệu Năng</span></a></li><li><a class="nav-link" href="troubleshooting.html"><span>Cấu Hình & Sự Cố</span></a></li></ul></div>
+    </aside>
+
+    <main class="content">
+      <div class="eyebrow">Bảo vệ chủ động &bull; Preview</div>
+      <h1>Thời Gian Thực & Bẫy Canary</h1>
+      <p class="lead">Cấu hình giám sát thư mục, rải tệp mồi phát hiện mã hóa hàng loạt và xử lý tiến trình bị tạm dừng.</p>
+
+      
+<p>Mô-đun bảo vệ chủ động của Giai đoạn 4 kết hợp trình theo dõi hệ thống tệp thời gian thực với <strong>Bẫy Ransomware Canary (Lớp 4)</strong> nhằm phát hiện sớm hành vi mã hóa hàng loạt và đóng băng tiến trình vi phạm.</p>
+
+<figure class="doc-figure"><img src="assets/img/ransomware-canary-visual.jpg" alt="Minh họa bẫy ransomware Canary và đóng băng tiến trình" loading="lazy"><figcaption>Các tệp mồi đặt trong vùng người dùng được giám sát liên tục; hành vi mã hóa bất thường bị khoanh vùng và đóng băng.</figcaption></figure>
+
+<div class="callout danger"><div class="callout-title">Cảnh báo kiểm toán GĐ 4 trước khi bật Real-Time &amp; Canary</div><ul><li><strong>P0-1 / P0-2:</strong> Còn lỗi TOCTOU khi rải tệp mồi dưới quyền <code>SYSTEM</code>/<code>root</code> và user thường có thể vô hiệu hóa watch root toàn cục.</li><li><strong>P0-3 / P0-5:</strong> <code>respond</code> chưa kiểm tra chặt chủ sở hữu PID/PID reuse; danh sách tiến trình bất khả xâm phạm mới chỉ so tên tệp (basename).</li><li><strong>P0-6 / P0-7:</strong> Có lỗi Use-After-Free khi hủy overlapped <code>ReadDirectoryChangesW</code> (Windows) và khởi tạo <code>FSEvents</code> (macOS).</li><li><strong>P0-8 / P1-11:</strong> Kiểm thử <code>canary_sim</code> đang thất bại trên Windows không Admin (<code>284.14 ms</code> / timeout 5s); ETW cần bổ sung keyword mask.</li></ul><p>Chỉ bật trong môi trường thử nghiệm cho tới khi bản vá GĐ 4 hoàn tất.</p></div>
+
+<h2 id="co-che-theo-doi">Cơ chế theo dõi theo từng HĐH</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Hệ điều hành</th><th>Backend Watcher</th><th>Quy kết PID (Attribution)</th><th>Lưu ý hiện tại</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Windows 11</strong></td><td><code>ReadDirectoryChangesW</code> (overlapped)</td><td>ETW <code>ferrisetw</code> (Admin) / Restart Manager (User)</td><td>Xem P0-6, P1-11</td></tr>
+      <tr><td><strong>macOS 14+</strong></td><td><code>FSEvents</code></td><td><code>proc_pidinfo</code> / open-fd fallback</td><td>Xem P0-7 (UAF)</td></tr>
+      <tr><td><strong>Linux</strong></td><td><code>fanotify</code></td><td><code>event-&gt;pid</code></td><td>Xem P1-10 (thiếu DFID)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Hàng đợi sự kiện gom debounce mặc định <code>250 ms</code> (<code>av.watch_debounce_ms</code>), tự bỏ qua thư mục nội bộ MiVirDe và có cờ <code>av.watch_exclude_build_dirs = true</code> để không làm chậm khi biên dịch dự án lớn.</p>
+
+<h2 id="lenh-watch">Quản lý Real-Time Watch (<code>mvd watch</code>)</h2>
+<div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code># Xem trạng thái watcher và các thư mục đang giám sát
+mvd watch status
+
+# Bật giám sát cho các thư mục chỉ định
+mvd watch enable --root C:\Users\alice\Downloads --root C:\Users\alice\Documents
+
+# Theo dõi sự kiện trực tiếp (streaming)
+mvd watch events --follow --limit 50
+
+# Tắt giám sát
+mvd watch disable</code></pre></div>
+
+<h2 id="lenh-canary">Bẫy Ransomware Canary (<code>mvd canary</code>)</h2>
+<p>Mỗi thư mục gốc được rải 4 tệp mồi đặt tên ở cả hai đầu bảng chữ cái (ví dụ <code>!00_mvd_vault_ref.docx</code>, <code>~zz_mvd_backup_ref.xlsx</code>, <code>000_report_ref.pdf</code>, <code>zzz_archive_ref.png</code>) để phát hiện sớm ransomware duyệt theo thứ tự tăng hoặc giảm.</p>
+<p><strong>Quy luật chống báo nhầm:</strong></p>
+<ul>
+  <li>Mở/đọc đơn lẻ 1 tệp mồi: <em>bỏ qua</em> (không đóng băng Finder/Explorer hay trình lập chỉ mục).</li>
+  <li><strong>Điều kiện A:</strong> Ghi/cắt cụt tệp mồi với bước nhảy entropy <code>delta_H &gt; 1.5</code>.</li>
+  <li><strong>Điều kiện B:</strong> Đụng/sửa/xóa/đổi tên từ <code>&ge; 2</code> tệp mồi trong cửa sổ <code>2,000 ms</code>.</li>
+</ul>
+<div class="code-block"><div class="code-head"><span>powershell</span><button class="copy-btn" type="button">Sao chép</button></div><pre><code># Rải tệp mồi vào thư mục thử nghiệm
+mvd canary deploy --root C:\TestLab\CanaryDocs
+
+# Kiểm tra trạng thái &amp; tính toàn vẹn BLAKE3 của toàn bộ mồi
+mvd canary status
+mvd canary verify
+
+# Xử lý cảnh báo khi một tiến trình bị tạm dừng (Suspend)
+mvd canary respond &lt;ALERT_ID&gt; terminate
+mvd canary respond &lt;ALERT_ID&gt; quarantine
+mvd canary respond &lt;ALERT_ID&gt; resume
+mvd canary respond &lt;ALERT_ID&gt; allowlist
+mvd canary respond &lt;ALERT_ID&gt; keep
+
+# Đặt lại trạng thái cảnh báo (cẩn trọng: bản preview xóa toàn cục — P1-16)
+mvd canary reset</code></pre></div>
+
+<h2 id="chung-song-defender">Chung sống với Windows Defender</h2>
+<p>MiVirDe hoạt động ở chế độ <strong>thụ động song song</strong> — không cố gắng tắt hay chiếm quyền Windows Defender. Khi gặp lỗi khóa tệp do Defender đang giữ mẫu nghi nhiễm (<code>ERROR_VIRUS_INFECTED</code>), trình quét ghi nhận rõ trạng thái thay vì lặp vô hạn. (Lưu ý lỗi <strong>P2-20</strong>: ánh xạ <code>ERROR_SHARING_VIOLATION = 32</code> sẽ được bổ sung trong bản vá.)</p>
+
+
+      <nav class="page-nav" aria-label="Chuyển trang">
+        <a class="prev" href="antivirus.html"><span class="dir">&larr; Trang trước</span><span class="lbl">Quét Mã Độc & Cách Ly</span></a>
+        <a class="next" href="tui-guide.html"><span class="dir">Trang tiếp &rarr;</span><span class="lbl">Giao Diện mvd-tui</span></a>
+      </nav>
+
+      <footer class="site-footer">
+        <span>MiVirDe — GPL-3.0-or-later (<code>mvd-ipc</code>: MIT OR Apache-2.0) • Zero telemetry</span>
+        <span>Bản xem trước <code>v0.2.0-preview.1</code> • <a href="https://github.com/Miniks040506/MiVirDe-docs/releases/tag/v0.2.0-preview.1" target="_blank" rel="noopener">GitHub Releases</a></span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="Mục lục trang">
+      <div class="toc-title">Trên trang này</div>
+      <ul class="toc-list"></ul>
+    </aside>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" role="img" aria-label="Kết quả lệnh mvd doctor --json thực tế trên Windows 11 Pro">
+  <defs>
+    <style>
+      .mono { font: 400 12.5px ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace; fill: #c9d1d9; }
+      .prompt { fill: #3fb950; font-weight: 700; }
+      .key { fill: #79c0ff; }
+      .str { fill: #a5d6ff; }
+      .ok { fill: #3fb950; }
+      .warn { fill: #d29922; }
+      .num { fill: #f2cc60; }
+      .dim { fill: #8b949e; }
+      .title { font: 600 12px system-ui, 'Segoe UI', sans-serif; fill: #8b949e; }
+    </style>
+  </defs>
+  <rect width="920" height="460" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.2"/>
+  <rect width="920" height="36" rx="12" fill="#161b22"/>
+  <rect y="24" width="920" height="12" fill="#161b22"/>
+  <circle cx="22" cy="18" r="5.5" fill="#f85149" opacity="0.85"/>
+  <circle cx="40" cy="18" r="5.5" fill="#d29922" opacity="0.85"/>
+  <circle cx="58" cy="18" r="5.5" fill="#3fb950" opacity="0.85"/>
+  <text x="460" y="22" text-anchor="middle" class="title">Windows PowerShell — mvd.exe doctor --json (dữ liệu đo thật 2026-12-27)</text>
+  <line x1="0" y1="36" x2="920" y2="36" stroke="#30363d"/>
+
+  <text x="24" y="66" class="mono"><tspan class="prompt">PS C:\Tools\MiVirDe&gt;</tspan> .\mvd.exe doctor --json</text>
+  <text x="24" y="92" class="mono">{</text>
+  <text x="40" y="114" class="mono"><tspan class="key">"os_name"</tspan>: <tspan class="str">"Windows"</tspan>,</text>
+  <text x="40" y="136" class="mono"><tspan class="key">"os_version"</tspan>: <tspan class="str">"Windows 11 Pro (build 26300)"</tspan>,</text>
+  <text x="40" y="158" class="mono"><tspan class="key">"is_elevated"</tspan>: <tspan class="num">false</tspan>,                                <tspan class="dim">// Medium-IL user</tspan></text>
+  <text x="40" y="180" class="mono"><tspan class="key">"ipc_endpoint"</tspan>: <tspan class="str">"\\\\.\\pipe\\mivirde-ipc-v1"</tspan>,</text>
+  <text x="40" y="202" class="mono"><tspan class="key">"ipc_endpoint_acl"</tspan>: <tspan class="str">"NotRunning"</tspan>,                    <tspan class="dim">// daemon chưa bật</tspan></text>
+  <text x="40" y="224" class="mono"><tspan class="key">"dns_port53_status"</tspan>: <tspan class="ok">"Available"</tspan>,                   <tspan class="dim">// sẵn sàng v0.3.0</tspan></text>
+  <text x="40" y="246" class="mono"><tspan class="key">"daemon_reachable"</tspan>: <tspan class="warn">false</tspan>,</text>
+  <text x="40" y="268" class="mono"><tspan class="key">"pinned_feed_keys"</tspan>: <tspan class="num">0</tspan>,                               <tspan class="dim">// fail-closed</tspan></text>
+  <text x="40" y="290" class="mono"><tspan class="key">"defender_status"</tspan>: <tspan class="ok">"Running"</tspan>,                        <tspan class="dim">// chạy song song an toàn</tspan></text>
+  <text x="40" y="312" class="mono"><tspan class="key">"watcher_backend"</tspan>: <tspan class="str">"ReadDirectoryChangesW+RestartManager"</tspan>,</text>
+  <text x="40" y="334" class="mono"><tspan class="key">"attribution_mode"</tspan>: <tspan class="str">"RestartManager"</tspan>,                <tspan class="dim">// cần Admin cho ETW</tspan></text>
+  <text x="40" y="356" class="mono"><tspan class="key">"ml_onnx_compiled"</tspan>: <tspan class="warn">false</tspan>,                           <tspan class="dim">// lưu ý bug P2-18</tspan></text>
+  <text x="40" y="378" class="mono"><tspan class="key">"system_volume_media"</tspan>: <tspan class="ok">"Nvme"</tspan>,</text>
+  <text x="40" y="400" class="mono"><tspan class="key">"system_volume_trim"</tspan>: <tspan class="ok">true</tspan>,</text>
+  <text x="40" y="422" class="mono"><tspan class="key">"system_volume_fde"</tspan>: <tspan class="warn">"Disabled"</tspan>                      <tspan class="dim">// BitLocker chưa bật</tspan></text>
+  <text x="24" y="444" class="mono">}</text>
+</svg>
